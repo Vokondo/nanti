@@ -138,6 +138,13 @@ button { font: inherit; cursor: pointer; }
 .select-wrap { display: inline-flex; align-items: center; gap: 8px; color: #8f877c; }
 .select-wrap select { height: 32px; padding: 0 28px 0 12px; border-radius: 999px; border: 1px solid #3a3530; background: #191715; color: var(--cream); font-family: var(--sans); font-size: 12px; letter-spacing: 0; text-transform: none; }
 .vehicles-count { color: #8f877c; margin-bottom: 20px; }
+.pager { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 32px; }
+.pager[hidden] { display: none; }
+.pager .btn { height: 40px; padding: 0 20px; font-size: 13px; }
+.pager .btn:disabled { opacity: .35; pointer-events: none; }
+.listing .pager .btn-outline { color: var(--ink); border-color: var(--line); }
+.listing .pager .btn-outline:hover { background: var(--ink); color: #fff; border-color: var(--ink); }
+.listing .pager span { color: var(--muted); }
 
 /* listing page: light lavender-white version */
 .vehicles.listing { background: var(--cream); color: var(--ink); --accent: var(--brand); }
@@ -516,15 +523,15 @@ body.no-scroll { overflow: hidden; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ============ HOMEPAGE (mobile): one vehicle card per row ============ */
+/* ============ VEHICLES (mobile): one card per row, homepage shows 4 ============ */
 @media (max-width: 640px) {
-  .vehicles:not(.listing) .vehicle-grid { grid-template-columns: 1fr; gap: 16px; }
+  .vehicles .vehicle-grid { grid-template-columns: 1fr; gap: 16px; }
   .vehicles:not(.listing) .vehicle-grid > .vcard:nth-child(n+5) { display: none; } /* show 4 on mobile */
-  .vehicles:not(.listing) .vcard-body { padding: 16px; gap: 14px; }
-  .vehicles:not(.listing) .vcard h3 { font-size: 18px; }
-  .vehicles:not(.listing) .vcard-meta { font-size: 13px; }
-  .vehicles:not(.listing) .vcard .btn-accent { height: 40px; font-size: 13px; }
-  .vehicles:not(.listing) .vcard .ph-label { font-size: 10px; }
+  .vehicles .vcard-body { padding: 16px; gap: 14px; }
+  .vehicles .vcard h3 { font-size: 18px; }
+  .vehicles .vcard-meta { font-size: 13px; }
+  .vehicles .vcard .btn-accent { height: 40px; font-size: 13px; }
+  .vehicles .vcard .ph-label { font-size: 10px; }
 }
 
 /* ============ HOMEPAGE (mobile): one "How we work" card per row ============ */

@@ -31,9 +31,14 @@ const sortSel = document.getElementById('vehicleSort');
 const seatsSel = document.getElementById('vehicleSeats');
 const countEl = document.getElementById('vehicleCount');
 const viewAll = document.getElementById('viewAllVehicles');
+// Listing page: data-page-size="6" splits the list into pages with Previous / Next buttons.
+const PAGE_SIZE = parseInt(grid.dataset.pageSize, 10) || 0;
+const pager = document.getElementById('vehiclePager');
+let page = 0;
 let activeFilter = new URLSearchParams(location.search).get('type') || 'all';
 
-function renderVehicles(filter = activeFilter) {
+function renderVehicles(filter = activeFilter, keepPage = false) {
+  if (filter !== activeFilter || !keepPage) page = 0;
   activeFilter = filter;
   const minSeats = seatsSel ? parseInt(seatsSel.value, 10) || 0 : 0;
   let list = VEHICLES.filter(v => (filter === 'all' || v.type === filter) && v.seats >= minSeats);
@@ -46,6 +51,19 @@ function renderVehicles(filter = activeFilter) {
   const total = list.length;
   list = list.slice(0, LIMIT);
   if (countEl) countEl.textContent = `${total} vehicle${total === 1 ? '' : 's'}`;
+  if (PAGE_SIZE) {
+    const pages = Math.max(1, Math.ceil(total / PAGE_SIZE));
+    page = Math.min(page, pages - 1);
+    const start = page * PAGE_SIZE;
+    list = list.slice(start, start + PAGE_SIZE);
+    if (countEl && total) countEl.textContent = `Showing ${start + 1}–${start + list.length} of ${total} vehicle${total === 1 ? '' : 's'}`;
+    if (pager) {
+      pager.hidden = pages < 2;
+      document.getElementById('pagerInfo').textContent = `Page ${page + 1} of ${pages}`;
+      document.getElementById('pagerPrev').disabled = page === 0;
+      document.getElementById('pagerNext').disabled = page >= pages - 1;
+    }
+  }
   if (viewAll) {
     viewAll.href = 'vehicles.html' + (filter === 'all' ? '' : `?type=${filter}`);
   }
@@ -83,6 +101,14 @@ filters.addEventListener('click', e => {
   renderVehicles(chip.dataset.filter);
 });
 sortSel?.addEventListener('change', () => renderVehicles());
+function goToPage(delta) {
+  page += delta;
+  renderVehicles(activeFilter, true);
+  const top = document.getElementById('vehicleFilters').getBoundingClientRect().top + scrollY - 100;
+  scrollTo({ top, behavior: 'smooth' });
+}
+document.getElementById('pagerPrev')?.addEventListener('click', () => goToPage(-1));
+document.getElementById('pagerNext')?.addEventListener('click', () => goToPage(1));
 seatsSel?.addEventListener('change', () => renderVehicles());
 if (!filters.querySelector(`[data-filter="${activeFilter}"]`)) activeFilter = 'all';
 setChip(activeFilter);
