@@ -526,3 +526,12 @@ body.no-scroll { overflow: hidden; }
   .vehicles .vcard .btn-accent { height: 40px; font-size: 13px; }
   .vehicles .vcard .ph-label { font-size: 10px; }
 }
+
+/* ============ HOMEPAGE (mobile): one "How we work" card per row ============ */
+@media (max-width: 640px) {
+  .standards .grid { grid-template-columns: 1fr; gap: 32px; }
+  .standards .card { gap: 12px; }
+  .standards .card h3 { font-size: 16px; line-height: 1.35; max-width: none; }
+  .standards .card .ph-label { font-size: 10px; }
+  .standards .big-num { left: 12px; top: 12px; font-size: 10px; }
+}
