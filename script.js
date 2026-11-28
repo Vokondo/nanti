@@ -12,6 +12,11 @@ document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click'
   document.body.style.overflow = '';
 }));
 
+// ---------- nav: solid background once scrolled ----------
+function updateNav() { nav.classList.toggle('scrolled', window.scrollY > 10); }
+window.addEventListener('scroll', updateNav, { passive: true });
+updateNav();
+
 // ---------- hero video pause ----------
 // The button only appears once images/hero.mp4 is present and playable.
 const heroVideo = document.getElementById('heroVideo');

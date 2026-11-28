@@ -17,7 +17,7 @@
 }
 
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html { scroll-behavior: smooth; scroll-padding-top: 76px; }  /* anchor jumps land below the fixed nav */
 body {
   margin: 0;
   background: var(--cream);
@@ -54,11 +54,18 @@ button { font: inherit; cursor: pointer; }
 
 /* ---------- nav ---------- */
 .nav {
-  position: absolute; inset: 0 0 auto 0; z-index: 10;
+  position: fixed; inset: 0 0 auto 0; z-index: 50;
   display: flex; align-items: center; justify-content: space-between;
   padding: 18px var(--gutter);
   color: var(--cream);
+  transition: background-color .3s, padding .3s, box-shadow .3s;
 }
+/* once the page is scrolled, the bar gets a solid background so it stays readable
+   (no backdrop-filter: it would trap the full-screen phone menu inside the bar) */
+.nav.scrolled { padding-top: 12px; padding-bottom: 12px; background: rgba(13,12,11,.96); box-shadow: 0 1px 0 rgba(255,255,255,.08); }
+.nav-light.scrolled { background: rgba(248,246,255,.97); box-shadow: 0 1px 0 var(--line); }
+.nav.open { background: transparent; box-shadow: none; }
+.nav-mobile { display: none; }
 .logo img { height: 30px; width: auto; display: block; }
 .nav-links { display: flex; gap: clamp(20px, 3vw, 52px); font-size: 13px; }
 .nav-links a, .nav-plain { opacity: .82; transition: opacity .2s; font-size: 13px; }
@@ -436,8 +443,8 @@ body.no-scroll { overflow: hidden; }
   }
   .nav-links a { font-size: 28px; opacity: 1; letter-spacing: -0.02em; }
   .nav.open .nav-links { opacity: 1; pointer-events: auto; }
-  .nav.open { position: fixed; }
   .nav-plain { display: none; }
+  .nav-links .nav-mobile-md { display: block; }   /* Contact moves into the menu */
   .menu-btn { display: flex; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .carousel { grid-auto-columns: 78vw; }
@@ -451,6 +458,7 @@ body.no-scroll { overflow: hidden; }
 }
 @media (max-width: 640px) {
   .nav-right .btn { display: none; }
+  .nav-links .nav-mobile-sm { display: block; }   /* Book a ride moves into the menu */
   .vehicle-grid { grid-template-columns: repeat(2, 1fr); gap: 10px; }
   .vcard-body { padding: 12px; gap: 10px; }
   .vcard h3 { font-size: 15px; line-height: 1.2; }
