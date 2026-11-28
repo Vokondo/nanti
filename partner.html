@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="stylesheet" href="styles.css?v=39" />
   <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="brand/favicon-192.png" />
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
@@ -38,28 +38,30 @@
 <section class="partner-head pt-head">
   <h1>Partner with Nanti</h1>
   <p class="partner-sub">Whether you drive for a living or run a business that moves people or parcels, there's a way to work with us.</p>
-
-  <div class="path-grid">
-    <a class="path-card" href="#drivers">
-      <div class="path-art media"><span class="ph-label">partner-drivers.jpg<br />1600 × 1200</span><img src="images/partner-drivers.jpg" alt="Nanti driver beside a minibus" loading="lazy" onerror="this.remove()" /></div>
-      <div class="path-body">
-        <p class="path-for">For drivers &amp; riders</p>
-        <h2>Drive with Nanti</h2>
-        <p>Steady, scheduled trips, weekly pay and training, with a path to owning your own vehicle.</p>
-        <span class="btn btn-light">Apply to drive</span>
-      </div>
-    </a>
-    <a class="path-card" href="#business">
-      <div class="path-art media"><span class="ph-label">partner-business.jpg<br />1600 × 1200</span><img src="images/partner-business.jpg" alt="School staff welcoming a Nanti bus" loading="lazy" onerror="this.remove()" /></div>
-      <div class="path-body">
-        <p class="path-for">For businesses &amp; vehicle owners</p>
-        <h2>Work with Nanti</h2>
-        <p>School runs, staff shuttles, deliveries and event transport, or put your own vehicles to work.</p>
-        <span class="btn btn-light">Partner<span class="hide-sm"> as a business</span><span class="show-sm"> with us</span></span>
-      </div>
-    </a>
-  </div>
 </section>
+
+<!-- ============ PATH SPLIT: two full-width options, divider between ============ -->
+<section class="path-split" aria-label="Choose how to partner with Nanti">
+  <a class="path-card" href="#drivers">
+    <div class="path-art media"><span class="ph-label">partner-drivers.jpg<br />1600 × 1200</span><img src="images/partner-drivers.jpg" alt="Nanti driver beside a minibus" loading="lazy" onerror="this.remove()" /></div>
+    <div class="path-body">
+      <p class="path-for">For drivers &amp; riders</p>
+      <h2>Drive with Nanti</h2>
+      <p>Steady, scheduled trips, weekly pay and training, with a path to owning your own vehicle.</p>
+      <span class="btn btn-light">Apply to drive</span>
+    </div>
+  </a>
+  <a class="path-card" href="#business">
+    <div class="path-art media"><span class="ph-label">partner-business.jpg<br />1600 × 1200</span><img src="images/partner-business.jpg" alt="School staff welcoming a Nanti bus" loading="lazy" onerror="this.remove()" /></div>
+    <div class="path-body">
+      <p class="path-for">For businesses &amp; vehicle owners</p>
+      <h2>Work with Nanti</h2>
+      <p>School runs, staff shuttles, deliveries and event transport, or put your own vehicles to work.</p>
+      <span class="btn btn-light"><span>Partner<span class="hide-sm"> as a business</span><span class="show-sm"> with us</span></span></span>
+    </div>
+  </a>
+</section>
+
 
 <!-- ============ DRIVERS ============ -->
 <section class="pt-block pt-dark" id="drivers">
@@ -69,6 +71,7 @@
   <div class="pt-media-row">
     <div class="pt-media-left">
       <div class="pt-img pt-img-small media"><span class="ph-label">partner-drivers-1.jpg<br />1200 × 900</span><img src="images/partner-drivers-1.jpg" alt="Nanti driver at the wheel" loading="lazy" onerror="this.remove()" /></div>
+      <p class="pt-label pt-glance">At a glance</p>
       <dl class="pt-stats">
         <div><dt>Weekly</dt><dd>Pay cycle</dd></div>
         <div><dt>3+ yrs</dt><dd>Driving experience</dd></div>
@@ -85,8 +88,11 @@
 
   <div class="pt-detail-row">
     <div class="pt-detail-copy">
-      <h3>What you need</h3>
-      <p>Good drivers will also be first in line for our work-and-pay plan: drive, pay weekly, own your vehicle.</p>
+      <div class="pt-detail-top">
+        <h3>What you need</h3>
+        <p>Good drivers will also be first in line for our work-and-pay plan: drive, pay weekly, own your vehicle.</p>
+      </div>
+      <div class="pt-detail-bottom">
       <ul class="pt-list">
         <li>A valid Ghana driver's licence</li>
         <li>At least 3 years of driving</li>
@@ -98,6 +104,7 @@
       <div class="pt-cta">
         <a class="btn btn-accent btn-lg" data-wa="Hello Nanti, I'd like to drive with you." href="#" target="_blank" rel="noopener">Apply on WhatsApp</a>
       </div>
+      </div>
     </div>
     <div class="pt-detail-imgs">
       <div class="pt-img pt-img-tall media"><span class="ph-label">partner-drivers-3.jpg<br />900 × 1200</span><img src="images/partner-drivers-3.jpg" alt="Driver training session" loading="lazy" onerror="this.remove()" /></div>
@@ -107,13 +114,14 @@
 </section>
 
 <!-- ============ BUSINESSES ============ -->
-<section class="pt-block" id="business">
+<section class="pt-block pt-flip" id="business">
   <p class="pt-label pt-accent">For businesses &amp; vehicle owners</p>
   <h2 class="pt-title">Work with Nanti</h2>
 
   <div class="pt-media-row">
     <div class="pt-media-left">
       <div class="pt-img pt-img-small media"><span class="ph-label">partner-business-1.jpg<br />1200 × 900</span><img src="images/partner-business-1.jpg" alt="Pupils boarding a Nanti school bus" loading="lazy" onerror="this.remove()" /></div>
+      <p class="pt-label pt-glance">At a glance</p>
       <dl class="pt-stats">
         <div><dt>Organizations</dt><dd>Tracked group transport</dd></div>
         <div><dt>Companies</dt><dd>Staff shuttles</dd></div>
@@ -200,8 +208,8 @@
   </div>
 </footer>
 
-<script src="config.js?v=35"></script>
-<script src="partner.js?v=35"></script>
-<script src="script.js?v=35"></script>
+<script src="config.js?v=39"></script>
+<script src="partner.js?v=39"></script>
+<script src="script.js?v=39"></script>
 </body>
 </html>
