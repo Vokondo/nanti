@@ -29,7 +29,7 @@ Until a file exists, the page shows a hatched placeholder with the filename.
 | `partner-business.jpg` | Partner page · "Work with Nanti" card | 1600 × 1200 | School or business staff with a Nanti bus |
 | `partner-drivers-1.jpg` | Partner page · Drivers · small photo | 1200 × 900 | A driver at the wheel |
 | `partner-drivers-2.jpg` | Partner page · Drivers · large photo | 1600 × 1200 | A Nanti vehicle on the road |
-| `partner-drivers-3.jpg` | Partner page · Drivers · square photo | 1200 × 1200 | Driver training |
+| `partner-drivers-3.jpg` | Partner page · Drivers · photo beside "What you need" | 1600 × 1200 | Driver training |
 | `partner-business-1.jpg` | Partner page · Businesses · small photo | 1200 × 900 | Pupils boarding a school bus |
 | `partner-business-2.jpg` | Partner page · Businesses · large photo | 1600 × 1200 | Buses at an event |
 | `partner-band.jpg` | Partner page · "We keep it moving" band | 1920 × 1080 | Accra traffic / Nanti fleet |
