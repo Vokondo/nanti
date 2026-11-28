@@ -546,6 +546,24 @@ a.contact-way:hover .contact-value { color: var(--brand); }
 .contact-form textarea { padding: 10px 12px; border: 1px solid var(--line); border-radius: 2px; background: #fff; font-family: var(--sans); font-size: 14px; letter-spacing: 0; text-transform: none; color: var(--ink); outline: none; resize: vertical; min-height: 120px; }
 .contact-form textarea:focus { border-color: var(--brand); box-shadow: 0 0 0 3px rgba(49,0,148,.12); }
 .contact-foot { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+/* contact section on black; the form sits on the same black with no border */
+.contact { background: var(--night); color: var(--cream); padding-top: clamp(56px, 7vw, 96px); }
+.contact .pt-label { color: #8f877c; }
+.contact-ways { border-top-color: #2f2c28; }
+.contact-way { border-bottom-color: #2f2c28; }
+a.contact-way:hover .contact-value { color: var(--brand-light); }
+.contact-note { color: #bdb6ab; }
+.contact-form { background: var(--night); box-shadow: none; padding: 0; color-scheme: dark; }
+.contact-form .booking-fields label { color: #8f877c; }
+.contact-form .booking-fields input, .contact-form .booking-fields select, .contact-form textarea {
+  background: #191715; border-color: #3a3530; color: var(--cream);
+}
+.contact-form input::placeholder, .contact-form textarea::placeholder { color: #6f6a63; }
+.contact-form .booking-fields input:focus, .contact-form .booking-fields select:focus, .contact-form textarea:focus {
+  border-color: var(--brand-light); box-shadow: 0 0 0 3px rgba(157,139,255,.18);
+}
+.contact-foot p { color: #8f877c; }
+.contact-form .btn-accent:hover { background: var(--brand-light); color: var(--ink); }
 @media (max-width: 900px) {
   .contact { grid-template-columns: 1fr; }
 }
