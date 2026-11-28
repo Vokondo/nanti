@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact Nanti</title>
+  <meta name="description" content="Contact Nanti in Accra: WhatsApp, email or send us a message about bookings, school transport, deliveries, fleet tracking or partnering." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=45" />
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="brand/favicon-192.png" />
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav nav-light" id="top">
+  <a class="logo" href="index.html" aria-label="Nanti home">
+    <img class="logo-dark" src="brand/logo-indigo.png" alt="nanti" width="730" height="198" />
+    <img class="logo-light" src="brand/logo-white.png" alt="" width="730" height="198" />
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="vehicles.html">Charter</a>
+    <a href="partner.html">Partner with us</a>
+  </nav>
+  <div class="nav-right">
+    <a class="nav-plain" href="contact.html" aria-current="page">Contact</a>
+    <a class="btn btn-dark" href="vehicles.html">Book a ride</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<main class="pt">
+
+<!-- ============ PAGE HEAD ============ -->
+<section class="partner-head pt-head">
+  <h1>Contact Nanti</h1>
+  <p class="partner-sub">Questions about a booking, a school route or partnering with us? Message us on WhatsApp for the fastest reply, or send us the details below.</p>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="contact" aria-label="Contact details and message form">
+  <div class="contact-ways">
+    <a class="contact-way" id="contactWhatsApp" href="https://wa.me/233000000000" target="_blank" rel="noopener">
+      <p class="pt-label">WhatsApp</p>
+      <p class="contact-value">+233 00 000 0000</p>
+      <p class="contact-note">Fastest for bookings and quotes</p>
+    </a>
+    <a class="contact-way" href="mailto:hello@nanti.example">
+      <p class="pt-label">Email</p>
+      <p class="contact-value">hello@nanti.example</p>
+      <p class="contact-note">For partnerships and paperwork</p>
+    </a>
+    <div class="contact-way">
+      <p class="pt-label">Location</p>
+      <p class="contact-value">Accra, Ghana</p>
+      <p class="contact-note">Trips across Greater Accra and inter-city</p>
+    </div>
+  </div>
+
+  <form class="contact-form" id="contactForm">
+    <h2>Send us a message</h2>
+    <div class="booking-fields">
+      <label>Your name
+        <input type="text" name="name" autocomplete="name" required />
+      </label>
+      <label>Phone number
+        <input type="tel" name="phone" autocomplete="tel" placeholder="024 000 0000" required />
+      </label>
+      <label class="full">What is it about?
+        <select name="topic">
+          <option>Vehicle hire / charter</option>
+          <option>School transport</option>
+          <option>Last-mile delivery</option>
+          <option>Fleet tracking</option>
+          <option>Work &amp; pay financing</option>
+          <option>Driving with Nanti</option>
+          <option>Partnering as a business</option>
+          <option>Something else</option>
+        </select>
+      </label>
+      <label class="full">Message
+        <textarea name="message" rows="5" placeholder="Tell us what you need, with dates and places if it's a trip." required></textarea>
+      </label>
+    </div>
+    <div class="contact-foot">
+      <button type="submit" class="btn btn-accent btn-lg">Send on WhatsApp</button>
+      <p class="mono tiny muted">Opens WhatsApp with your message ready to send.</p>
+    </div>
+  </form>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="contact">
+  <div class="signup">
+    <h3>Get a quote or join a waitlist</h3>
+    <form class="signup-form" id="signupForm">
+      <div class="field">
+        <select name="interest" aria-label="Interested in">
+          <option>School transport</option>
+          <option>Charter &amp; events</option>
+          <option>Last-mile delivery</option>
+          <option>Fleet tracking</option>
+          <option>Work &amp; pay financing</option>
+        </select>
+        <input type="email" name="email" placeholder="Enter your email" required aria-label="Email" />
+        <button class="btn btn-light" type="submit">Send</button>
+      </div>
+      <p class="mono tiny muted" id="formNote">We'll only use your email to reply about the service you chose.</p>
+    </form>
+  </div>
+
+  <div class="foot-cols">
+    <div>
+      <p class="mono tiny muted">Contact</p>
+      <p>Accra, Ghana</p>
+      <p><a href="https://wa.me/233000000000" target="_blank" rel="noopener">WhatsApp +233 00 000 0000</a></p>
+      <p><a href="mailto:hello@nanti.example">hello@nanti.example</a></p>
+      <span class="flag" aria-label="Ghana"><i></i><i></i><i></i></span>
+    </div>
+    <div class="foot-links">
+      <div>
+        <p class="mono tiny muted">Services</p>
+        <a href="vehicles.html">Vehicles for hire</a>
+        <a href="vehicles.html">Charter &amp; events</a>
+        <a href="index.html#services">Last-mile delivery</a>
+        <a href="index.html#fleet">Fleet tracking</a>
+        <a href="index.html#services">Work &amp; pay</a>
+      </div>
+      <div>
+        <p class="mono tiny muted">Nanti</p>
+        <a href="index.html#standards">How we work</a>
+        <a href="partner.html#business">Partner as a business</a>
+        <a href="partner.html#drivers">Drive with us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-brand">
+    <img class="wordmark" src="brand/logo-white.png" alt="nanti" width="730" height="198" loading="lazy" />
+  </div>
+  <div class="foot-legal mono tiny muted">
+    <span>Privacy</span><span>Terms of service</span><span>© 2026 Nanti. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="config.js?v=39"></script>
+<script src="contact.js?v=1"></script>
+<script src="script.js?v=39"></script>
+</body>
+</html>
