@@ -161,8 +161,8 @@ button { font: inherit; cursor: pointer; }
 .listing .chip:hover { border-color: var(--ink); color: var(--ink); }
 .listing .chip.is-on { background: var(--ink); color: var(--cream); border-color: var(--ink); }
 .listing .select-wrap select { background: #fff; border-color: var(--line); color: var(--ink); }
-.listing .vcard { background: #fff; box-shadow: 0 0 0 1px var(--line); }
-.listing .vcard:hover { box-shadow: 0 0 0 1px #b3a9d6; }
+.listing .vcard { background: transparent; box-shadow: none; }   /* no card box: photo with text below */
+.vehicles.listing .vcard-body { padding-left: 0; padding-right: 0; }
 .listing .vcard .media { background: #e6e0f7; }
 .listing .vcard-meta { color: #4a4560; }
 .listing .vcard-meta strong { color: var(--ink); }
@@ -431,10 +431,11 @@ body.no-scroll { overflow: hidden; }
   .carousel { grid-auto-columns: 78vw; }
   .vehicle-grid { grid-template-columns: repeat(2, 1fr); }
   /* narrower cards: stack name, details, price and a full-width button */
-  .vcard-body { flex-direction: column; align-items: stretch; gap: 14px; }
+  /* phones + tablets: details on the left, Book now on the right, same row */
+  .vcard-body { flex-direction: row; align-items: center; gap: 14px; }
   .vcard-price { display: block; margin-top: 2px; }
   .vcard-price::before { content: none; }
-  .vcard .btn-accent { width: 100%; }
+  .vcard .btn-accent { width: auto; padding: 0 16px; }
   .signup, .foot-cols { grid-template-columns: 1fr; }
 }
 @media (max-width: 640px) {
