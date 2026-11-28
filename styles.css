@@ -516,18 +516,12 @@ body.no-scroll { overflow: hidden; }
   .reveal { opacity: 1; transform: none; }
 }
 
-/* ============ HOMEPAGE: one vehicle card per row ============ */
-.vehicles .vehicle-grid { grid-template-columns: 1fr; gap: 16px; }
-.vehicles .vcard { grid-template-rows: none; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); }
-.vehicles .vcard-body { padding: 24px 28px; flex-direction: row; align-items: center; gap: 20px; }
-.vehicles .vcard h3 { font-size: 22px; }
-.vehicles .vcard-meta { font-size: 14px; }
-.vehicles .vcard .btn-accent { width: auto; }
+/* ============ HOMEPAGE (mobile): one vehicle card per row ============ */
 @media (max-width: 640px) {
-  .vehicles .vcard { grid-template-columns: 1fr; grid-template-rows: auto 1fr; }
-  .vehicles .vcard-body { padding: 16px; flex-direction: column; align-items: stretch; gap: 14px; }
+  .vehicles .vehicle-grid { grid-template-columns: 1fr; gap: 16px; }
+  .vehicles .vcard-body { padding: 16px; gap: 14px; }
   .vehicles .vcard h3 { font-size: 18px; }
   .vehicles .vcard-meta { font-size: 13px; }
-  .vehicles .vcard .btn-accent { width: 100%; height: 40px; font-size: 13px; }
+  .vehicles .vcard .btn-accent { height: 40px; font-size: 13px; }
   .vehicles .vcard .ph-label { font-size: 10px; }
 }
