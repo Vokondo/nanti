@@ -347,19 +347,11 @@ body.no-scroll { overflow: hidden; }
 .partner-head { padding: clamp(110px, 12vw, 150px) var(--gutter) clamp(40px, 5vw, 72px); }
 .partner-head h1 { font-size: clamp(40px, 6vw, 88px); line-height: .95; letter-spacing: -0.045em; font-weight: 500; }
 .partner-sub { margin-top: 16px; max-width: 620px; color: #4a4560; font-size: clamp(15px, 1.2vw, 18px); }
-/* Full-width split: two options side by side with a divider.
-   Hovering (or keyboard-focusing) one widens it and pushes the other aside. */
+/* Full-width split: two options side by side with a divider (fixed 50/50, no resizing on hover) */
 .path-split { display: flex; width: 100%; height: clamp(520px, 78vh, 820px); background: var(--night); overflow: hidden; }
-.path-split .path-card { flex: 1 1 0; min-width: 0; transition: flex-grow .7s cubic-bezier(.2,.7,.2,1); }
+.path-split .path-card { flex: 1 1 0; min-width: 0; }
 .path-split .path-card + .path-card { border-left: 1px solid rgba(255,255,255,.25); }
-@media (hover: hover) and (min-width: 641px) {
-  .path-split:hover .path-card { flex-grow: .7; }
-  .path-split .path-card:hover { flex-grow: 1.6; }
-}
-@media (min-width: 641px) {
-  .path-split:has(.path-card:focus-visible) .path-card { flex-grow: .7; }
-  .path-split:has(.path-card:focus-visible) .path-card:focus-visible { flex-grow: 1.6; outline: 2px solid var(--brand-light); outline-offset: -2px; }
-}
+.path-split .path-card:focus-visible { outline: 2px solid var(--brand-light); outline-offset: -2px; }
 .path-card { position: relative; display: block; overflow: hidden; background: #1c1a18; color: var(--cream); --accent: var(--brand-light); }
 .path-art.media { position: absolute; inset: 0; place-items: start center; padding-top: 14%;
   background: repeating-linear-gradient(135deg, transparent 0 11px, rgba(255,255,255,.035) 11px 12px), #2a2724; }
@@ -369,10 +361,9 @@ body.no-scroll { overflow: hidden; }
 .path-card::after { content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(to top, rgba(13,12,11,.95) 0%, rgba(13,12,11,.88) 34%, rgba(13,12,11,.55) 58%, rgba(13,12,11,.1) 80%, rgba(13,12,11,0) 92%); }
 .path-body { position: absolute; left: 0; right: 0; bottom: 0; z-index: 2; padding: clamp(22px, 3vw, 40px); display: grid; gap: 12px; justify-items: start; }
-.path-for { font-family: var(--mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: #d9d3c8; }
 .path-body { padding: clamp(24px, 3.4vw, 56px); }
 .path-body h2 { font-size: clamp(28px, 3.4vw, 52px); line-height: 1; letter-spacing: -0.04em; white-space: nowrap; }
-.path-body p:not(.path-for) { color: #d9d3c8; font-size: clamp(14px, 1.05vw, 16px); max-width: 44ch; }
+.path-body p { color: #d9d3c8; font-size: clamp(14px, 1.05vw, 16px); max-width: 44ch; }
 .path-body .btn { margin-top: 4px; gap: 8px; }
 .path-card:hover .path-body .btn { background: var(--brand); color: #fff; }
 
@@ -380,7 +371,7 @@ body.no-scroll { overflow: hidden; }
 /* audience blocks */
 .pt-block { padding: clamp(72px, 9vw, 128px) var(--gutter); display: grid; gap: clamp(28px, 3.5vw, 48px); }
 .pt-dark { background: var(--night); color: var(--cream); }
-.pt-title { font-size: clamp(28px, 3vw, 44px); line-height: 1; letter-spacing: -0.035em; font-weight: 400; margin-top: -18px; }
+.pt-title { font-size: clamp(28px, 3vw, 44px); line-height: 1; letter-spacing: -0.035em; font-weight: 400; }
 .pt-media-row { display: grid; grid-template-columns: 2fr 3fr; gap: clamp(16px, 1.8vw, 28px); align-items: stretch; }
 .pt-media-left { display: grid; gap: 0; align-content: start; }
 .pt-media-left .pt-img-small { margin-bottom: clamp(20px, 2.4vw, 36px); }
@@ -486,9 +477,8 @@ body.no-scroll { overflow: hidden; }
   .path-art.media { padding-top: 10%; }
   .path-art .ph-label { font-size: 8px; padding: 6px 8px; }
   .path-body { padding: 14px; gap: 8px; }
-  .path-for { font-size: 9px; }
   .path-body h2 { font-size: 20px; white-space: normal; }
-  .path-body p:not(.path-for) { display: none; }
+  .path-body p { display: none; }
   .hide-sm { display: none; }
   .show-sm { display: inline; }
   .path-body .btn { height: 32px; padding: 0 10px; font-size: 12px; }
@@ -510,7 +500,6 @@ body.no-scroll { overflow: hidden; }
   .pt-detail-copy { gap: 20px; }
   .pt-img .ph-label { font-size: 8px; padding: 6px 8px; }
   .pt-block { gap: 24px; }
-  .pt-title { margin-top: -10px; }
   .pt-detail-copy { padding-right: 0; }
   .pt-band-inner { flex-direction: column; align-items: flex-start; }
   .pt-detail-imgs { grid-template-columns: 1fr 1fr; gap: 10px; }
@@ -519,7 +508,6 @@ body.no-scroll { overflow: hidden; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   .marquee-track { animation: none; }
-  .path-split .path-card { transition: none; }
   .reveal { opacity: 1; transform: none; }
 }
 
