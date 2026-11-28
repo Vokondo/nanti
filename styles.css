@@ -542,3 +542,10 @@ body.no-scroll { overflow: hidden; }
   .standards .card .ph-label { font-size: 10px; }
   .standards .big-num { left: 12px; top: 12px; font-size: 10px; }
 }
+
+/* ============ HOMEPAGE (mobile): shorter hero ============ */
+@media (max-width: 640px) {
+  .hero { height: 68vh; height: 68svh; min-height: 460px; }
+  .hero h1 { font-size: 40px; }
+  .hero-controls { margin-top: 20px; }
+}
