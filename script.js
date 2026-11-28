@@ -84,12 +84,6 @@ if (track) {
   window.addEventListener('load', startOnSecond, { once: true }); // re-align once fonts/images have settled
 }
 
-// ---------- reveal on scroll ----------
-const revealIO = new IntersectionObserver(entries => {
-  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); revealIO.unobserve(e.target); } });
-}, { threshold: 0.25 });
-document.querySelectorAll('.reveal').forEach(n => revealIO.observe(n));
-
 // ---------- signup form (no backend yet) ----------
 document.getElementById('signupForm')?.addEventListener('submit', e => {
   e.preventDefault();
