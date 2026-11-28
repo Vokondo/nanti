@@ -1,0 +1,50 @@
+# Images
+
+Drop photos into this folder with these exact names and they appear on the site automatically.
+Until a file exists, the page shows a hatched placeholder with the filename.
+
+| File | Where it shows | Suggested size | Suggested subject |
+|---|---|---|---|
+| `hero.mp4` | Full-screen top banner video (muted, loops; the pause button appears once it loads) | 1920 × 1080, MP4 (H.264), ideally under 10 MB | Nanti vehicles on Accra roads |
+| `hero.jpg` | Still shown while the video loads, or if there is no video | 1920 × 1080 | A frame from the video |
+| `service-1.jpg` | Services carousel · School transport | 1600 × 1200 (landscape) | Children boarding with an escort |
+| `service-2.jpg` | Services carousel · Charter & events | 1600 × 1200 (landscape) | Bus at a wedding or event |
+| `service-3.jpg` | Services carousel · Last-mile delivery | 1600 × 1200 (landscape) | Dispatch rider with a pharmacy order |
+| `service-4.jpg` | Services carousel · Fleet tracking | 1600 × 1200 (landscape) | Trotro / taxi with tracker |
+| `service-5.jpg` | Services carousel · Work & pay | 1600 × 1200 (landscape) | Driver with a tricycle or motorbike |
+| `vehicle-corolla.jpg` | Book a vehicle · Toyota Corolla | 1600 × 1000 | The actual car |
+| `vehicle-prado.jpg` | Book a vehicle · Toyota Prado | 1600 × 1000 | The actual SUV |
+| `vehicle-hiace.jpg` | Book a vehicle · Toyota Hiace | 1600 × 1000 | The actual minibus |
+| `vehicle-sprinter.jpg` | Book a vehicle · Mercedes Sprinter | 1600 × 1000 | The actual van |
+| `vehicle-coaster.jpg` | Book a vehicle · Toyota Coaster | 1600 × 1000 | The actual bus |
+| `vehicle-coach.jpg` | Book a vehicle · Yutong Coach | 1600 × 1000 | The actual coach |
+| `vehicle-elantra.jpg` | All vehicles page · Hyundai Elantra | 1600 × 1000 | The actual vehicle |
+| `vehicle-camry.jpg` | All vehicles page · Toyota Camry | 1600 × 1000 | The actual vehicle |
+| `vehicle-fortuner.jpg` | All vehicles page · Toyota Fortuner | 1600 × 1000 | The actual vehicle |
+| `vehicle-landcruiser.jpg` | All vehicles page · Toyota Land Cruiser V8 | 1600 × 1000 | The actual vehicle |
+| `vehicle-urvan.jpg` | All vehicles page · Nissan Urvan | 1600 × 1000 | The actual vehicle |
+| `vehicle-rosa.jpg` | All vehicles page · Mitsubishi Rosa | 1600 × 1000 | The actual vehicle |
+| `fleet.jpg` | Fleet owners card ("Know what your vehicle really earns") | 1920 × 1080 | Trotro or taxi owner with their vehicle / phone report |
+| `partner-drivers.jpg` | Partner page · "Drive with Nanti" card | 1600 × 1200 | A Nanti driver beside their vehicle |
+| `partner-business.jpg` | Partner page · "Work with Nanti" card | 1600 × 1200 | School or business staff with a Nanti bus |
+| `partner-drivers-1.jpg` | Partner page · Drivers · small photo | 1200 × 900 | A driver at the wheel |
+| `partner-drivers-2.jpg` | Partner page · Drivers · large photo | 1600 × 1200 | A Nanti vehicle on the road |
+| `partner-drivers-3.jpg` | Partner page · Drivers · tall photo 1 | 900 × 1200 | Driver training |
+| `partner-drivers-4.jpg` | Partner page · Drivers · tall photo 2 | 900 × 1200 | A dispatch rider |
+| `partner-business-1.jpg` | Partner page · Businesses · small photo | 1200 × 900 | Pupils boarding a school bus |
+| `partner-business-2.jpg` | Partner page · Businesses · large photo | 1600 × 1200 | Buses at an event |
+| `partner-band.jpg` | Partner page · "We keep it moving" band | 1920 × 1080 | Accra traffic / Nanti fleet |
+| `standard-1.jpg` | How we work · Vehicles | 1200 × 1200 | Vehicle inspection |
+| `standard-2.jpg` | How we work · Crew | 1200 × 1200 | Driver and escort |
+| `standard-3.jpg` | How we work · Tracking | 1200 × 1200 | Parent checking live tracking on a phone |
+| `standard-4.jpg` | How we work · Payments | 1200 × 1200 | Payment / receipt |
+| `standard-5.jpg` | How we work · Booking | 1200 × 1200 | Booking on WhatsApp |
+| `standard-6.jpg` | How we work · Servicing | 1200 × 1200 | Mechanic servicing a vehicle |
+
+Photos are cropped to fill (`object-fit: cover`), so keep the subject near the centre.
+To use `.png` or `.webp` instead, change the matching `src="images/…"` in `index.html`.
+After adding photos, update each `alt` text in `index.html` to describe the actual picture.
+
+The WhatsApp number for bookings and partner forms is set once in `config.js`.
+
+Vehicle names, prices and photos are set in the `VEHICLES` list at the top of `vehicles.js`; a vehicle with id `x` uses `images/vehicle-x.jpg`.

@@ -1,0 +1,341 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nanti — Safe, tracked transport</title>
+  <meta name="description" content="Nanti runs safe, tracked transport in Ghana: school runs, charter and event shuttles, last-mile delivery, fleet tracking for owners, and work-and-pay vehicle financing." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="brand/favicon-192.png" />
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav" id="top">
+  <a class="logo" href="#top" aria-label="Nanti home">
+    <img src="brand/logo-white.png" alt="nanti" width="730" height="198" />
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="vehicles.html">Charter</a>
+    <a href="partner.html">Partner with us</a>
+  </nav>
+  <div class="nav-right">
+    <a class="nav-plain" href="#contact">Contact</a>
+    <a class="btn btn-light" href="vehicles.html">Book a ride</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ HERO ============ -->
+<section class="hero">
+  <div class="hero-media media">
+    <span class="ph-label">hero.mp4 (video)<br />hero.jpg (still)<br />1920 × 1080</span>
+    <img src="images/hero.jpg" alt="" onerror="this.remove()" />
+    <video id="heroVideo" autoplay muted loop playsinline preload="auto" aria-label="Nanti vehicles on the road in Accra">
+      <source src="images/hero.mp4" type="video/mp4" onerror="this.parentNode.remove()" />
+    </video>
+  </div>
+  <div class="hero-shade"></div>
+
+  <div class="hero-content">
+    <h1>Safe, tracked<br />transport for<br />the trips that<br />matter</h1>
+    <div class="hero-controls">
+      <button class="ctrl-btn" id="pauseBtn" aria-label="Pause video" hidden>
+        <svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="2.6" height="10" /><rect x="7.4" y="1" width="2.6" height="10" /></svg>
+      </button>
+      <a class="ctrl-link" href="#vehicles">Book a vehicle</a>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STATEMENT ============ -->
+<section class="statement">
+  <p class="reveal">Nanti runs dependable transport for schools, events and businesses, using vetted vehicles from local owners, trained crews, and live tracking that customers can see for themselves.</p>
+</section>
+
+<!-- ============ VEHICLES: BOOK NOW ============ -->
+<section class="vehicles" id="vehicles">
+  <div class="vehicles-head">
+    <div>
+      <h2>Book a vehicle</h2>
+      <p class="vehicles-sub">Every vehicle comes with a trained driver and live trip tracking. Choose one, tell us about your trip, and we confirm on WhatsApp.</p>
+    </div>
+    <div class="filters" id="vehicleFilters" aria-label="Filter vehicles">
+      <button class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" data-filter="car" aria-pressed="false">Cars</button>
+      <button class="chip" data-filter="suv" aria-pressed="false">SUVs</button>
+      <button class="chip" data-filter="minibus" aria-pressed="false">Minibuses</button>
+      <button class="chip" data-filter="bus" aria-pressed="false">Buses</button>
+    </div>
+  </div>
+
+  <div class="vehicle-grid" id="vehicleGrid" data-limit="6" aria-live="polite"></div>
+  <div class="vehicles-more">
+    <a class="btn btn-outline" id="viewAllVehicles" href="vehicles.html"><span>View all</span></a>
+  </div>
+</section>
+
+<!-- Booking form (opened from any vehicle card) -->
+<dialog class="booking" id="bookingDialog" aria-labelledby="bookingTitle">
+  <form class="booking-form" id="bookingForm">
+    <div class="booking-head">
+      <div>
+        <p class="mono tiny muted">Booking request</p>
+        <h3 id="bookingTitle">Book vehicle</h3>
+        <p class="mono tiny" id="bookingMeta"></p>
+      </div>
+      <button type="button" class="booking-close" id="bookingClose" aria-label="Close">×</button>
+    </div>
+
+    <div class="booking-fields">
+      <label>Trip type
+        <select name="tripType">
+          <option>Airport transfer</option>
+          <option>Wedding</option>
+          <option>Church / conference</option>
+          <option>Tour / outing</option>
+          <option>Daily hire</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Passengers
+        <input type="number" name="passengers" min="1" value="1" required />
+      </label>
+      <label>Date
+        <input type="date" name="date" required />
+      </label>
+      <label>Pickup time
+        <input type="time" name="time" value="08:00" required />
+      </label>
+      <label class="full">Pickup location
+        <input type="text" name="pickup" placeholder="e.g. East Legon, A&amp;C Mall" required />
+      </label>
+      <label class="full">Destination
+        <input type="text" name="destination" placeholder="e.g. Kotoka Airport, Terminal 3" required />
+      </label>
+      <label>Days
+        <input type="number" name="days" min="1" value="1" required />
+      </label>
+      <label>Your name
+        <input type="text" name="name" autocomplete="name" required />
+      </label>
+      <label class="full">Phone number
+        <input type="tel" name="phone" autocomplete="tel" placeholder="024 000 0000" required />
+      </label>
+    </div>
+
+    <div class="booking-foot">
+      <div>
+        <p class="mono tiny muted">Estimated total</p>
+        <p class="booking-total" id="bookingTotal">GH₵ 0</p>
+      </div>
+      <button type="submit" class="btn btn-accent">Send booking on WhatsApp</button>
+    </div>
+    <p class="mono tiny muted">A deposit confirms the booking; the balance is due before the trip. We reply on WhatsApp to confirm availability.</p>
+  </form>
+</dialog>
+
+<!-- ============ SERVICES CAROUSEL ============ -->
+<section class="services" id="services">
+  <div class="section-head">
+    <h2>Five services, one standard of care</h2>
+  </div>
+
+  <div class="carousel" id="carousel" tabindex="0" aria-label="Nanti services">
+    <!-- 1 -->
+    <article class="slide">
+      <div class="slide-art media"><span class="ph-label">service-1.jpg<br />1600 × 1200</span><img src="images/service-1.jpg" alt="School children boarding a Nanti bus with an escort" loading="lazy" onerror="this.remove()" /></div>
+      <div class="slide-body">
+        <h3>Safe, tracked school runs</h3>
+        <p>Vehicles hired from owners at fixed rates, a trained driver and an escort on every route, and live tracking shared with parents.</p>
+      </div>
+    </article>
+    <!-- 2 -->
+    <article class="slide">
+      <div class="slide-art media"><span class="ph-label">service-2.jpg<br />1600 × 1200</span><img src="images/service-2.jpg" alt="Charter bus at a wedding or event" loading="lazy" onerror="this.remove()" /></div>
+      <div class="slide-body">
+        <h3>Buses with drivers, for any occasion</h3>
+        <p>Weddings, church events, conferences, airport transfers and tours. Book on WhatsApp; we source the right vehicle from our owner network.</p>
+      </div>
+    </article>
+    <!-- 3 -->
+    <article class="slide">
+      <div class="slide-art media"><span class="ph-label">service-3.jpg<br />1600 × 1200</span><img src="images/service-3.jpg" alt="Dispatch rider delivering a pharmacy order" loading="lazy" onerror="this.remove()" /></div>
+      <div class="slide-body">
+        <h3>Dispatch riders for small businesses</h3>
+        <p>Same-day deliveries for pharmacies, shops, restaurants and online sellers, starting with pharmacies in one neighbourhood and growing from there.</p>
+      </div>
+    </article>
+    <!-- 4 -->
+    <article class="slide">
+      <div class="slide-art media"><span class="ph-label">service-4.jpg<br />1600 × 1200</span><img src="images/service-4.jpg" alt="Trotro fitted with a Nanti GPS tracker" loading="lazy" onerror="this.remove()" /></div>
+      <div class="slide-body">
+        <h3>See what your trotro or taxi really earns</h3>
+        <p>GPS trackers, daily income reports and scheduled servicing for vehicle owners who can't be on the road with their drivers.</p>
+      </div>
+    </article>
+    <!-- 5 -->
+    <article class="slide">
+      <div class="slide-art media"><span class="ph-label">service-5.jpg<br />1600 × 1200</span><img src="images/service-5.jpg" alt="Driver with a tricycle on a work-and-pay plan" loading="lazy" onerror="this.remove()" /></div>
+      <div class="slide-body">
+        <h3>Drive it, pay weekly, own it</h3>
+        <p>Motorbikes, tricycles and EVs for drivers who pay weekly until the vehicle is theirs. Join the waitlist to hear when we open applications.</p>
+      </div>
+    </article>
+  </div>
+
+  <div class="carousel-foot">
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+    <div class="arrows">
+      <button class="arrow-btn" id="prevBtn" aria-label="Previous service">‹</button>
+      <button class="arrow-btn" id="nextBtn" aria-label="Next service">›</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STANDARDS GRID ============ -->
+<section class="standards" id="standards">
+  <div class="section-head row">
+    <h2>How we work</h2>
+    <a class="btn btn-dark" href="#contact">Talk to us</a>
+  </div>
+  <div class="grid">
+    <article class="card">
+      <div class="card-art media"><span class="big-num">01</span><span class="ph-label">standard-1.jpg<br />1200 × 1200</span><img src="images/standard-1.jpg" alt="Vehicle inspection before joining the network" loading="lazy" onerror="this.remove()" /></div>
+      <h3>Vetted vehicles from local owners, hired at fixed rates, inspected before they join the network.</h3>
+    </article>
+    <article class="card">
+      <div class="card-art media"><span class="big-num">02</span><span class="ph-label">standard-2.jpg<br />1200 × 1200</span><img src="images/standard-2.jpg" alt="Trained driver and school escort" loading="lazy" onerror="this.remove()" /></div>
+      <h3>Trained drivers on every trip, and a dedicated escort on every school route.</h3>
+    </article>
+    <article class="card">
+      <div class="card-art media"><span class="big-num">03</span><span class="ph-label">standard-3.jpg<br />1200 × 1200</span><img src="images/standard-3.jpg" alt="Parent viewing live trip tracking on a phone" loading="lazy" onerror="this.remove()" /></div>
+      <h3>Live tracking shared directly with parents, clients and owners, not just our dispatch team.</h3>
+    </article>
+    <article class="card">
+      <div class="card-art media"><span class="big-num">04</span><span class="ph-label">standard-4.jpg<br />1200 × 1200</span><img src="images/standard-4.jpg" alt="Clear payment terms agreed upfront" loading="lazy" onerror="this.remove()" /></div>
+      <h3>Clear, upfront payment terms for every service, agreed before a single trip runs.</h3>
+    </article>
+    <article class="card">
+      <div class="card-art media"><span class="big-num">05</span><span class="ph-label">standard-5.jpg<br />1200 × 1200</span><img src="images/standard-5.jpg" alt="Booking a trip on WhatsApp" loading="lazy" onerror="this.remove()" /></div>
+      <h3>Book, confirm and get updates on WhatsApp, where you already are.</h3>
+    </article>
+    <article class="card">
+      <div class="card-art media"><span class="big-num">06</span><span class="ph-label">standard-6.jpg<br />1200 × 1200</span><img src="images/standard-6.jpg" alt="Mechanic servicing a vehicle" loading="lazy" onerror="this.remove()" /></div>
+      <h3>Scheduled maintenance logged for every vehicle, so the bus that arrives is one you can trust.</h3>
+    </article>
+  </div>
+</section>
+
+<!-- ============ FLEET OWNERS (one large photo card) ============ -->
+<section class="fleet" id="fleet">
+  <article class="fleet-card">
+    <div class="fleet-art media">
+      <span class="ph-label">fleet.jpg<br />1920 × 1080</span>
+      <img src="images/fleet.jpg" alt="Trotro owner checking a daily income report on a phone" loading="lazy" onerror="this.remove()" />
+    </div>
+    <div class="fleet-body">
+      <h2>Know what your vehicle really earns</h2>
+      <p>A Nanti GPS tracker logs every trip on your trotro or taxi. Each morning you get a simple income report on your phone, and we book servicing before small faults become breakdowns.</p>
+      <a class="btn btn-light" href="#contact">Request a tracker</a>
+    </div>
+  </article>
+</section>
+
+<!-- ============ CHARTER ============ -->
+<section class="charter" id="charter">
+  <div class="section-head row">
+    <h2>Charter a bus for your occasion</h2>
+    <div class="arrows">
+      <a class="btn btn-dark" href="https://wa.me/233000000000" target="_blank" rel="noopener">Book on WhatsApp</a>
+    </div>
+  </div>
+
+  <div class="steps">
+    <div class="step">
+      <span class="mono small">Step 01</span>
+      <p>Message us on WhatsApp with your date, pickup point, destination and number of guests.</p>
+    </div>
+    <div class="step">
+      <span class="mono small">Step 02</span>
+      <p>We match a vehicle and driver from our owner network and send you a fixed quote.</p>
+    </div>
+    <div class="step">
+      <span class="mono small">Step 03</span>
+      <p>Pay a deposit to lock in the booking. Settle the balance before the day of the trip.</p>
+    </div>
+  </div>
+
+  <div class="marquee" aria-label="Occasions we serve">
+    <div class="marquee-track">
+      <span>Weddings</span><span>Graduations</span><span>Church events</span><span>Conferences</span><span>Airport transfers</span><span>Tours</span>
+      <span aria-hidden="true">Weddings</span><span aria-hidden="true">Graduations</span><span aria-hidden="true">Church events</span><span aria-hidden="true">Conferences</span><span aria-hidden="true">Airport transfers</span><span aria-hidden="true">Tours</span>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="contact">
+  <div class="signup">
+    <h3>Get a quote or join a waitlist</h3>
+    <form class="signup-form" id="signupForm">
+      <div class="field">
+        <select name="interest" aria-label="Interested in">
+          <option>School transport</option>
+          <option>Charter &amp; events</option>
+          <option>Last-mile delivery</option>
+          <option>Fleet tracking</option>
+          <option>Work &amp; pay financing</option>
+        </select>
+        <input type="email" name="email" placeholder="Enter your email" required aria-label="Email" />
+        <button class="btn btn-light" type="submit">Send</button>
+      </div>
+      <p class="mono tiny muted" id="formNote">We'll only use your email to reply about the service you chose.</p>
+    </form>
+  </div>
+
+  <div class="foot-cols">
+    <div>
+      <p class="mono tiny muted">Contact</p>
+      <p>Accra, Ghana</p>
+      <p><a href="https://wa.me/233000000000" target="_blank" rel="noopener">WhatsApp +233 00 000 0000</a></p>
+      <p><a href="mailto:hello@nanti.example">hello@nanti.example</a></p>
+      <span class="flag" aria-label="Ghana"><i></i><i></i><i></i></span>
+    </div>
+    <div class="foot-links">
+      <div>
+        <p class="mono tiny muted">Services</p>
+        <a href="#vehicles">Book a vehicle</a>
+        <a href="vehicles.html">Charter &amp; events</a>
+        <a href="#services">Last-mile delivery</a>
+        <a href="#fleet">Fleet tracking</a>
+        <a href="#services">Work &amp; pay</a>
+      </div>
+      <div>
+        <p class="mono tiny muted">Nanti</p>
+        <a href="#standards">How we work</a>
+        <a href="partner.html#business">Partner as a business</a>
+        <a href="partner.html#drivers">Drive with us</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-brand">
+    <img class="wordmark" src="brand/logo-white.png" alt="nanti" width="730" height="198" loading="lazy" />
+  </div>
+  <div class="foot-legal mono tiny muted">
+    <span>Privacy</span><span>Terms of service</span><span>© 2026 Nanti. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="config.js?v=35"></script>
+<script src="vehicles.js?v=35"></script>
+<script src="script.js?v=35"></script>
+</body>
+</html>

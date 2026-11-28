@@ -1,0 +1,96 @@
+// ---------- mobile menu ----------
+const nav = document.querySelector('.nav');
+const menuBtn = document.getElementById('menuBtn');
+menuBtn.addEventListener('click', () => {
+  const open = nav.classList.toggle('open');
+  menuBtn.setAttribute('aria-expanded', open);
+  document.body.style.overflow = open ? 'hidden' : '';
+});
+document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => {
+  nav.classList.remove('open');
+  menuBtn.setAttribute('aria-expanded', false);
+  document.body.style.overflow = '';
+}));
+
+// ---------- hero video pause ----------
+// The button only appears once images/hero.mp4 is present and playable.
+const heroVideo = document.getElementById('heroVideo');
+const pauseBtn = document.getElementById('pauseBtn');
+const PAUSE = '<svg viewBox="0 0 12 12" aria-hidden="true"><rect x="2" y="1" width="2.6" height="10"/><rect x="7.4" y="1" width="2.6" height="10"/></svg>';
+const PLAY = '<svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1 L10.5 6 L2.5 11 Z"/></svg>';
+function syncPauseBtn() {
+  const paused = heroVideo.paused;
+  pauseBtn.innerHTML = paused ? PLAY : PAUSE;
+  pauseBtn.setAttribute('aria-label', paused ? 'Play video' : 'Pause video');
+}
+if (heroVideo) {
+  const ready = () => {
+    pauseBtn.hidden = false;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) heroVideo.pause();
+    syncPauseBtn();
+  };
+  if (heroVideo.readyState >= 2) ready(); else heroVideo.addEventListener('loadeddata', ready, { once: true });
+  heroVideo.addEventListener('play', syncPauseBtn);
+  heroVideo.addEventListener('pause', syncPauseBtn);
+  pauseBtn.addEventListener('click', () => heroVideo.paused ? heroVideo.play() : heroVideo.pause());
+}
+
+// ---------- services carousel (home page only) ----------
+const track = document.getElementById('carousel');
+if (track) {
+  const ticks = document.getElementById('ticks');
+  const prev = document.getElementById('prevBtn');
+  const next = document.getElementById('nextBtn');
+  const TICK_COUNT = 36;
+  for (let i = 0; i < TICK_COUNT; i++) ticks.appendChild(document.createElement('i'));
+  const tickEls = [...ticks.children];
+
+  function slideStep() {
+    const s = track.querySelector('.slide');
+    return s.getBoundingClientRect().width + parseFloat(getComputedStyle(track).columnGap || 20);
+  }
+  function updateCarousel() {
+    const max = track.scrollWidth - track.clientWidth;
+    const p = max > 0 ? track.scrollLeft / max : 0;
+    const active = Math.round(p * (TICK_COUNT - 1));
+    tickEls.forEach((t, i) => t.classList.toggle('on', Math.abs(i - active) <= 1));
+    prev.disabled = track.scrollLeft <= 2;
+    next.disabled = track.scrollLeft >= max - 2;
+  }
+  prev.addEventListener('click', () => track.scrollBy({ left: -slideStep(), behavior: 'smooth' }));
+  next.addEventListener('click', () => track.scrollBy({ left: slideStep(), behavior: 'smooth' }));
+  track.addEventListener('scroll', updateCarousel, { passive: true });
+  track.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { e.preventDefault(); next.click(); }
+    if (e.key === 'ArrowLeft') { e.preventDefault(); prev.click(); }
+  });
+  window.addEventListener('resize', updateCarousel);
+
+  // Start on the 2nd card, so the 1st peeks in from the left and the 3rd from the right.
+  function startOnSecond() {
+    const second = track.querySelectorAll('.slide')[1];
+    if (!second) return;
+    const padLeft = parseFloat(getComputedStyle(track).paddingLeft) || 0;
+    const left = second.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft - padLeft;
+    track.scrollTo({ left, behavior: 'instant' });
+    updateCarousel();
+  }
+  startOnSecond();
+  window.addEventListener('load', startOnSecond, { once: true }); // re-align once fonts/images have settled
+}
+
+// ---------- reveal on scroll ----------
+const revealIO = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in-view'); revealIO.unobserve(e.target); } });
+}, { threshold: 0.25 });
+document.querySelectorAll('.reveal').forEach(n => revealIO.observe(n));
+
+// ---------- signup form (no backend yet) ----------
+document.getElementById('signupForm')?.addEventListener('submit', e => {
+  e.preventDefault();
+  const f = e.target;
+  const note = document.getElementById('formNote');
+  note.textContent = `Thanks — we'll be in touch about ${f.interest.value.toLowerCase()}.`;
+  note.style.color = '#9d8bff';
+  f.reset();
+});

@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vehicles for hire — Nanti</title>
+  <meta name="description" content="Browse Nanti cars, SUVs, minibuses and buses for hire in Accra, each with a trained driver. Book on WhatsApp in minutes." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=35" />
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="brand/favicon-192.png" />
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav nav-light" id="top">
+  <a class="logo" href="index.html" aria-label="Nanti home">
+    <img class="logo-dark" src="brand/logo-indigo.png" alt="nanti" width="730" height="198" />
+    <img class="logo-light" src="brand/logo-white.png" alt="" width="730" height="198" />
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="vehicles.html" aria-current="page">Charter</a>
+    <a href="partner.html">Partner with us</a>
+  </nav>
+  <div class="nav-right">
+    <a class="nav-plain" href="#contact">Contact</a>
+    <a class="btn btn-dark" href="vehicles.html">Book a ride</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ VEHICLE LISTING ============ -->
+<main>
+<section class="vehicles listing" id="vehicles">
+  <div class="vehicles-head">
+    <div>
+      <h1>All vehicles</h1>
+      <p class="vehicles-sub">Cars, SUVs, minibuses and buses for hire in Accra, each with a trained driver and live trip tracking. Choose one, tell us about your trip, and we confirm on WhatsApp.</p>
+    </div>
+  </div>
+
+  <div class="toolbar">
+    <div class="filters" id="vehicleFilters" aria-label="Filter vehicles">
+      <button class="chip is-on" data-filter="all" aria-pressed="true">All</button>
+      <button class="chip" data-filter="car" aria-pressed="false">Cars</button>
+      <button class="chip" data-filter="suv" aria-pressed="false">SUVs</button>
+      <button class="chip" data-filter="minibus" aria-pressed="false">Minibuses</button>
+      <button class="chip" data-filter="bus" aria-pressed="false">Buses</button>
+    </div>
+    <div class="toolbar-right">
+      <label class="select-wrap mono tiny">Seats
+        <select id="vehicleSeats">
+          <option value="0">Any</option>
+          <option value="5">5+</option>
+          <option value="10">10+</option>
+          <option value="20">20+</option>
+          <option value="40">40+</option>
+        </select>
+      </label>
+      <label class="select-wrap mono tiny">Sort
+        <select id="vehicleSort">
+          <option value="featured">Featured</option>
+          <option value="price-asc">Price: low to high</option>
+          <option value="price-desc">Price: high to low</option>
+          <option value="seats-desc">Most seats</option>
+        </select>
+      </label>
+    </div>
+  </div>
+  <p class="mono tiny vehicles-count" id="vehicleCount" aria-live="polite"></p>
+
+  <div class="vehicle-grid" id="vehicleGrid" aria-live="polite"></div>
+</section>
+</main>
+
+<!-- Booking form (opened from any vehicle card) -->
+<dialog class="booking" id="bookingDialog" aria-labelledby="bookingTitle">
+  <form class="booking-form" id="bookingForm">
+    <div class="booking-head">
+      <div>
+        <p class="mono tiny muted">Booking request</p>
+        <h3 id="bookingTitle">Book vehicle</h3>
+        <p class="mono tiny" id="bookingMeta"></p>
+      </div>
+      <button type="button" class="booking-close" id="bookingClose" aria-label="Close">×</button>
+    </div>
+
+    <div class="booking-fields">
+      <label>Trip type
+        <select name="tripType">
+          <option>Airport transfer</option>
+          <option>Wedding</option>
+          <option>Church / conference</option>
+          <option>Tour / outing</option>
+          <option>Daily hire</option>
+          <option>Other</option>
+        </select>
+      </label>
+      <label>Passengers
+        <input type="number" name="passengers" min="1" value="1" required />
+      </label>
+      <label>Date
+        <input type="date" name="date" required />
+      </label>
+      <label>Pickup time
+        <input type="time" name="time" value="08:00" required />
+      </label>
+      <label class="full">Pickup location
+        <input type="text" name="pickup" placeholder="e.g. East Legon, A&amp;C Mall" required />
+      </label>
+      <label class="full">Destination
+        <input type="text" name="destination" placeholder="e.g. Kotoka Airport, Terminal 3" required />
+      </label>
+      <label>Days
+        <input type="number" name="days" min="1" value="1" required />
+      </label>
+      <label>Your name
+        <input type="text" name="name" autocomplete="name" required />
+      </label>
+      <label class="full">Phone number
+        <input type="tel" name="phone" autocomplete="tel" placeholder="024 000 0000" required />
+      </label>
+    </div>
+
+    <div class="booking-foot">
+      <div>
+        <p class="mono tiny muted">Estimated total</p>
+        <p class="booking-total" id="bookingTotal">GH₵ 0</p>
+      </div>
+      <button type="submit" class="btn btn-accent">Send booking on WhatsApp</button>
+    </div>
+    <p class="mono tiny muted">A deposit confirms the booking; the balance is due before the trip. We reply on WhatsApp to confirm availability.</p>
+  </form>
+</dialog>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="contact">
+  <div class="signup">
+    <h3>Get a quote or join a waitlist</h3>
+    <form class="signup-form" id="signupForm">
+      <div class="field">
+        <select name="interest" aria-label="Interested in">
+          <option>School transport</option>
+          <option>Charter &amp; events</option>
+          <option>Last-mile delivery</option>
+          <option>Fleet tracking</option>
+          <option>Work &amp; pay financing</option>
+        </select>
+        <input type="email" name="email" placeholder="Enter your email" required aria-label="Email" />
+        <button class="btn btn-light" type="submit">Send</button>
+      </div>
+      <p class="mono tiny muted" id="formNote">We'll only use your email to reply about the service you chose.</p>
+    </form>
+  </div>
+
+  <div class="foot-cols">
+    <div>
+      <p class="mono tiny muted">Contact</p>
+      <p>Accra, Ghana</p>
+      <p><a href="https://wa.me/233000000000" target="_blank" rel="noopener">WhatsApp +233 00 000 0000</a></p>
+      <p><a href="mailto:hello@nanti.example">hello@nanti.example</a></p>
+      <span class="flag" aria-label="Ghana"><i></i><i></i><i></i></span>
+    </div>
+    <div class="foot-links">
+      <div>
+        <p class="mono tiny muted">Services</p>
+        <a href="vehicles.html">Vehicles for hire</a>
+        <a href="vehicles.html">Charter &amp; events</a>
+        <a href="index.html#services">Last-mile delivery</a>
+        <a href="index.html#fleet">Fleet tracking</a>
+        <a href="index.html#services">Work &amp; pay</a>
+      </div>
+      <div>
+        <p class="mono tiny muted">Nanti</p>
+        <a href="index.html#standards">How we work</a>
+        <a href="partner.html#business">Partner as a business</a>
+        <a href="partner.html#drivers">Drive with us</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-brand">
+    <img class="wordmark" src="brand/logo-white.png" alt="nanti" width="730" height="198" loading="lazy" />
+  </div>
+  <div class="foot-legal mono tiny muted">
+    <span>Privacy</span><span>Terms of service</span><span>© 2026 Nanti. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="config.js?v=35"></script>
+<script src="vehicles.js?v=35"></script>
+<script src="script.js?v=35"></script>
+</body>
+</html>
