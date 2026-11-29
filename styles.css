@@ -415,8 +415,8 @@ body.no-scroll { overflow: hidden; }
 .pt-media-left .pt-img-small { margin-bottom: clamp(20px, 2.4vw, 36px); }
 .pt-glance { font-size: var(--fs-sm); margin-bottom: 8px; }
 .pt-img { width: 100%; }
-/* dark gradient over partner page photos (darkest at the bottom) */
-.pt-img::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
+/* dark gradient over partner and services page photos (darkest at the bottom) */
+.pt-img::after, .svc-art::after { content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none;
   background: linear-gradient(to top, rgba(13,12,11,.75) 0%, rgba(13,12,11,.38) 45%, rgba(13,12,11,.08) 80%, rgba(13,12,11,0) 100%); }
 .pt-img-small { aspect-ratio: 4 / 3; }
 .pt-img-large { min-height: 100%; aspect-ratio: auto; }
@@ -533,6 +533,7 @@ body.no-scroll { overflow: hidden; }
   .pt-block { gap: 24px; }
   .pt-detail-copy { padding-right: 0; }
   .pt-band-inner { flex-direction: column; align-items: flex-start; }
+  .pt-band { min-height: 0; padding: 112px 0; }   /* phones: size to the text, not 80% of the screen */
   .pt-detail-imgs { grid-template-columns: 1fr; }
   .pt-detail-imgs .pt-img-tall { aspect-ratio: 4 / 3; }
 }
