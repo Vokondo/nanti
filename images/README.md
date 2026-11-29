@@ -7,7 +7,7 @@ Until a file exists, the page shows a hatched placeholder with the filename.
 |---|---|---|---|
 | `hero.mp4` | Full-screen top banner video (muted, loops; the pause button appears once it loads) | 1920 × 1080, MP4 (H.264), ideally under 10 MB | Nanti vehicles on Accra roads |
 | `hero.jpg` | Still shown while the video loads, or if there is no video | 1920 × 1080 | A frame from the video |
-| `service-1.jpg` | Services carousel · School transport | 1600 × 1200 (landscape) | Children boarding with an escort |
+| `service-1.jpg` | Services carousel + Services page · Organizations | 1600 × 1200 (landscape) | Staff boarding a Nanti bus |
 | `service-2.jpg` | Services carousel · Charter & events | 1600 × 1200 (landscape) | Bus at a wedding or event |
 | `service-3.jpg` | Services carousel · Last-mile delivery | 1600 × 1200 (landscape) | Dispatch rider with a pharmacy order |
 | `service-4.jpg` | Services carousel · Fleet tracking | 1600 × 1200 (landscape) | Trotro / taxi with tracker |
@@ -26,16 +26,16 @@ Until a file exists, the page shows a hatched placeholder with the filename.
 | `vehicle-rosa.jpg` | All vehicles page · Mitsubishi Rosa | 1600 × 1000 | The actual vehicle |
 | `fleet.jpg` | Fleet owners card ("Know what your vehicle really earns") | 1920 × 1080 | Trotro or taxi owner with their vehicle / phone report |
 | `partner-drivers.jpg` | Partner page · "Drive with Nanti" card | 1600 × 1200 | A Nanti driver beside their vehicle |
-| `partner-business.jpg` | Partner page · "Work with Nanti" card | 1600 × 1200 | School or business staff with a Nanti bus |
+| `partner-business.jpg` | Partner page · "Work with Nanti" card | 1600 × 1200 | Business staff with a Nanti bus |
 | `partner-drivers-1.jpg` | Partner page · Drivers · small photo | 1200 × 900 | A driver at the wheel |
 | `partner-drivers-2.jpg` | Partner page · Drivers · large photo | 1600 × 1200 | A Nanti vehicle on the road |
 | `partner-drivers-3.jpg` | Partner page · Drivers · photo beside "What you need" | 1600 × 1200 | Driver training |
-| `partner-business-1.jpg` | Partner page · Businesses · small photo | 1200 × 900 | Pupils boarding a school bus |
+| `partner-business-1.jpg` | Partner page · Businesses · small photo | 1200 × 900 | Staff boarding a Nanti bus |
 | `partner-business-2.jpg` | Partner page · Businesses · large photo | 1600 × 1200 | Buses at an event |
 | `partner-band.jpg` | Partner page · "We keep it moving" band | 1920 × 1080 | Accra traffic / Nanti fleet |
 | `standard-1.jpg` | How we work · Vehicles | 1200 × 1200 | Vehicle inspection |
-| `standard-2.jpg` | How we work · Crew | 1200 × 1200 | Driver and escort |
-| `standard-3.jpg` | How we work · Tracking | 1200 × 1200 | Parent checking live tracking on a phone |
+| `standard-2.jpg` | How we work · Crew | 1200 × 1200 | A trained Nanti driver |
+| `standard-3.jpg` | How we work · Tracking | 1200 × 1200 | Client checking live tracking on a phone |
 | `standard-4.jpg` | How we work · Payments | 1200 × 1200 | Payment / receipt |
 | `standard-5.jpg` | How we work · Booking | 1200 × 1200 | Booking on WhatsApp |
 | `standard-6.jpg` | How we work · Servicing | 1200 × 1200 | Mechanic servicing a vehicle |
