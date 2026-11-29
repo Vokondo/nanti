@@ -55,10 +55,11 @@ button { font: inherit; cursor: pointer; }
 /* ---------- buttons ---------- */
 .btn {
   display: inline-flex; align-items: center; justify-content: center;
-  height: 32px; padding: 0 14px; border: 0; border-radius: 2px;
+  height: 40px; padding: 0 18px; border: 0; border-radius: 2px;   /* standard button */
   font-size: var(--fs-sm); font-weight: 500; letter-spacing: 0; white-space: nowrap;
   transition: background .2s, color .2s;
 }
+.nav .btn { height: 32px; padding: 0 14px; }   /* small: nav bar */
 .btn-light { background: var(--cream); color: var(--ink); }
 .btn-light:hover { background: var(--accent); color: #fff; }
 .btn-dark { background: var(--ink); color: var(--cream); }
@@ -94,7 +95,7 @@ button { font: inherit; cursor: pointer; }
 /* Hero slot: dark hatched placeholder until images/hero.jpg exists */
 .hero-media.media { position: absolute; inset: 0; background: radial-gradient(ellipse at 62% 40%, #2a2622, #0d0c0b 70%); place-items: start end; padding: 84px var(--gutter) 0; }
 .media video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 2; }
-.ctrl-btn { width: 30px; height: 30px; border: 0; border-radius: 2px; background: var(--cream); display: grid; place-items: center; }
+.ctrl-btn { width: 48px; height: 48px; border: 0; border-radius: 2px; background: var(--cream); display: grid; place-items: center; }
 .ctrl-btn[hidden] { display: none; }
 .ctrl-btn svg { width: 10px; height: 10px; fill: var(--ink); }
 .ctrl-btn:hover { background: var(--accent); }
@@ -103,7 +104,7 @@ button { font: inherit; cursor: pointer; }
 .hero-content { position: absolute; left: var(--gutter); right: var(--gutter); bottom: clamp(32px, 6vh, 64px); }
 .hero h1 { font-size: var(--fs-display); line-height: .92; letter-spacing: var(--track-tight); font-weight: 500; }
 .hero-controls { display: flex; align-items: center; gap: 12px; margin-top: 28px; }
-.ctrl-link { display: inline-flex; align-items: center; gap: 8px; height: 30px; padding: 0 12px; background: var(--cream); color: var(--ink); border-radius: 2px; font-size: var(--fs-sm); transition: background .2s; }
+.ctrl-link { display: inline-flex; align-items: center; gap: 8px; height: 48px; padding: 0 24px; background: var(--cream); color: var(--ink); border-radius: 2px; font-size: var(--fs-base); font-weight: 500; transition: background .2s; }
 .ctrl-link:hover { background: var(--accent); color: #fff; }
 .ctrl-link.dark { background: transparent; padding: 0; color: var(--ink); }
 .ctrl-link.dark:hover { color: var(--accent); }
@@ -116,7 +117,7 @@ button { font: inherit; cursor: pointer; }
 .statement p {
   max-width: 1120px; margin-left: clamp(0px, 5vw, 80px);
   font-size: var(--fs-statement); line-height: 1.12; letter-spacing: var(--track-tight);
-  color: #7d70b3; font-weight: 500;
+  color: #4d4288; font-weight: 500;
 }
 
 /* ---------- vehicles (book now) ---------- */
@@ -140,11 +141,11 @@ button { font: inherit; cursor: pointer; }
 .vcard-meta strong { color: var(--cream); font-weight: 500; }
 .vcard-price::before { content: " · "; }
 .vcard .btn-accent { flex: none; }
-.btn-accent { background: var(--brand); color: #fff; height: 38px; padding: 0 18px; font-size: var(--fs-sm); }
+.btn-accent { background: var(--brand); color: #fff; }
 .btn-accent:hover { background: var(--brand-light); color: var(--ink); }
 
 .vehicles-more { display: flex; justify-content: flex-end; margin-top: 24px; }
-.btn-outline { height: 32px; padding: 0 14px; gap: 8px; background: transparent; color: var(--cream); border: 1px solid #5a524a; font-size: var(--fs-sm); }
+.btn-outline { gap: 8px; background: transparent; color: var(--cream); border: 1px solid #5a524a; font-size: var(--fs-sm); }
 .btn-outline:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
 .vehicles-empty { grid-column: 1 / -1; padding: 48px 0; color: #bdb6ab; text-align: center; border: 1px dashed #3a3530; }
 
@@ -279,10 +280,32 @@ body.no-scroll { overflow: hidden; }
 
 /* ---------- standards grid ---------- */
 .standards { background: var(--paper); padding: var(--section-y) 0; }
-.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 48px 28px; padding: 0 var(--gutter); }
-.card { display: grid; gap: 12px; align-content: start; }
-.card-art { aspect-ratio: 1 / 1; transition: transform .5s cubic-bezier(.2,.7,.2,1); }
-.card h3 { font-size: var(--fs-base); line-height: 1.3; font-weight: 500; max-width: 380px; }
+.standards .section-head,
+.standards .grid { max-width: 1440px; margin-inline: auto; }
+.standards .grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  padding-inline: var(--gutter);
+}
+.standards .card {
+  display: grid;
+  grid-template-columns: clamp(104px, 13vw, 180px) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  padding: 14px;
+  background: var(--cream);
+  border: 1px solid var(--line);
+}
+.standards .card-art { aspect-ratio: 1; }
+.standards .card-art img { filter: hue-rotate(48deg); }
+.standards .card-copy { display: grid; gap: 6px; padding-right: 8px; }
+.standards .card h3 { font-size: var(--fs-lead); line-height: 1.15; letter-spacing: var(--track-snug); }
+.standards .card p { color: #4a4560; font-size: var(--fs-sm); line-height: 1.45; max-width: 44ch; }
+
+@media (max-width: 760px) {
+  .standards .grid { grid-template-columns: 1fr; }
+}
 
 /* ---------- fleet owners: one large photo card, same look as the service cards ---------- */
 .fleet { background: var(--night); padding: 0; }
@@ -318,17 +341,18 @@ body.no-scroll { overflow: hidden; }
 /* ---------- footer ---------- */
 .footer { background: var(--night); color: var(--cream); padding: 0 var(--gutter) 28px; }
 .signup { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; padding: 72px 0; border-bottom: 1px solid #2a2724; }
-.signup h3 { font-size: var(--fs-base); font-weight: 500; }
+.signup h3 { font-size: var(--fs-lead); font-weight: 500; letter-spacing: var(--track-snug); }
 .signup-form { display: grid; gap: 10px; }
 .field { display: flex; gap: 0; background: #fff; padding: 4px; border-radius: 2px; }
 .field select, .field input { border: 0; background: transparent; font: inherit; font-size: var(--fs-base); color: var(--ink); padding: 0 12px; height: 34px; min-width: 0; outline: none; }
 .field select { border-right: 1px solid var(--line); flex: none; max-width: 46%; }
 .field input { flex: 1; }
-.field .btn { background: var(--ink); color: var(--cream); }
+.field .btn { height: 34px; padding: 0 14px; background: var(--ink); color: var(--cream); }   /* small: inside the email field */
 .field .btn:hover { background: var(--accent); }
 .foot-cols { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; padding: 48px 0 64px; font-size: var(--fs-sm); }
 .foot-cols p { margin-bottom: 6px; }
 .footer .muted { color: var(--cream); }   /* all footer text white */
+.foot-cols .muted { font-size: var(--fs-sm); font-weight: 600; margin-bottom: 4px; }   /* column headings */
 .foot-cols a:hover { color: var(--accent); }
 .foot-links { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 .foot-links > div { display: grid; gap: 6px; align-content: start; }
@@ -439,7 +463,6 @@ body.no-scroll { overflow: hidden; }
   .nav-links .nav-mobile-md { display: block; }   /* Contact moves into the menu */
   .nav-links .nav-desktop { display: none; }   /* Charter: same page as Book a ride, so hidden in the menu */
   .menu-btn { display: flex; }
-  .grid { grid-template-columns: repeat(2, 1fr); }
   .carousel { grid-auto-columns: 78vw; }
   .vehicle-grid { grid-template-columns: repeat(2, 1fr); }
   /* narrower cards: stack name, details, price and a full-width button */
@@ -462,9 +485,6 @@ body.no-scroll { overflow: hidden; }
   .carousel { grid-auto-columns: 86vw; gap: 12px; }
   .slide { aspect-ratio: 4 / 5; }
   .ticks { overflow: hidden; }
-  .grid { grid-template-columns: repeat(2, 1fr); gap: 28px 10px; }
-  .card { gap: 10px; }
-  .card .ph-label { padding: 6px 8px; }
     .steps { grid-template-columns: 1fr; margin-bottom: 48px; }
   .field { flex-wrap: wrap; }
   .field select { max-width: none; width: 100%; border-right: 0; border-bottom: 1px solid var(--line); }
@@ -513,13 +533,6 @@ body.no-scroll { overflow: hidden; }
   .vehicles .vcard-body { padding: 16px 0; gap: 14px; }
   .vehicles .vcard .btn-accent { height: 40px; }
 }
-
-/* ============ HOMEPAGE (mobile): one "How we work" card per row ============ */
-@media (max-width: 640px) {
-  .standards .grid { grid-template-columns: 1fr; gap: 32px; }
-  .standards .card { gap: 12px; }
-  .standards .card h3 { max-width: none; }
-  .standards }
 
 /* ============ HOMEPAGE (mobile): shorter hero ============ */
 @media (max-width: 640px) {

@@ -33,12 +33,12 @@ Until a file exists, the page shows a hatched placeholder with the filename.
 | `partner-business-1.jpg` | Partner page · Businesses · small photo | 1200 × 900 | Staff boarding a Nanti bus |
 | `partner-business-2.jpg` | Partner page · Businesses · large photo | 1600 × 1200 | Buses at an event |
 | `partner-band.jpg` | Partner page · "We keep it moving" band | 1920 × 1080 | Accra traffic / Nanti fleet |
-| `standard-1.jpg` | How we work · Vehicles | 1200 × 1200 | Vehicle inspection |
-| `standard-2.jpg` | How we work · Crew | 1200 × 1200 | A trained Nanti driver |
-| `standard-3.jpg` | How we work · Tracking | 1200 × 1200 | Client checking live tracking on a phone |
-| `standard-4.jpg` | How we work · Payments | 1200 × 1200 | Payment / receipt |
-| `standard-5.jpg` | How we work · Booking | 1200 × 1200 | Booking on WhatsApp |
-| `standard-6.jpg` | How we work · Servicing | 1200 × 1200 | Mechanic servicing a vehicle |
+| `standard-1.png` | How we work · Vehicles | Square, transparent PNG | Shuttle and inspection checklist |
+| `standard-2.png` | How we work · Crew | Square, transparent PNG | Steering wheel and training certificate |
+| `standard-3.png` | How we work · Tracking | Square, transparent PNG | Shuttle position on a phone map |
+| `standard-4.png` | How we work · Payments | Square, transparent PNG | Itemized trip quote |
+| `standard-5.png` | How we work · Booking | Square, transparent PNG | WhatsApp chat and booking calendar |
+| `standard-6.png` | How we work · Servicing | Square, transparent PNG | Service log and tools |
 
 Photos are cropped to fill (`object-fit: cover`), so keep the subject near the centre.
 To use `.png` or `.webp` instead, change the matching `src="images/…"` in `index.html`.
