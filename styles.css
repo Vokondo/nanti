@@ -348,7 +348,6 @@ body.no-scroll { overflow: hidden; }
 .pt-band-art .ph-label, .pt-dark .pt-img .ph-label { background: rgba(13,12,11,.5); border-color: #4a443d; color: #8f877c; }
 
 /* page head: title + two path cards */
-.show-sm { display: none; }
 .partner-head { padding: clamp(110px, 12vw, 150px) var(--gutter) clamp(40px, 5vw, 72px); }
 .partner-head h1 { font-size: var(--h1); line-height: .95; letter-spacing: var(--track-tight); font-weight: 500; }
 .partner-sub { margin-top: 16px; max-width: 620px; color: #4a4560; font-size: var(--fs-lead); }
@@ -478,8 +477,6 @@ body.no-scroll { overflow: hidden; }
   .path-body { padding: 14px; gap: 8px; }
   .path-body h2 { font-size: var(--fs-h3); white-space: normal; }
   .path-body p { display: none; }
-  .hide-sm { display: none; }
-  .show-sm { display: inline; }
   .path-body .btn { height: 32px; padding: 0 10px; }
   .pt-split-row, .pt-detail-row { grid-template-columns: 1fr; }
   .pt-flip .pt-split-row { grid-template-columns: 1fr; }
