@@ -438,6 +438,7 @@ body.no-scroll { overflow: hidden; }
   .nav.open .nav-links { opacity: 1; pointer-events: auto; }
   .nav-plain { display: none; }
   .nav-links .nav-mobile-md { display: block; }   /* Contact moves into the menu */
+  .nav-links .nav-desktop { display: none; }   /* Charter: same page as Book a ride, so hidden in the menu */
   .menu-btn { display: flex; }
   .grid { grid-template-columns: repeat(2, 1fr); }
   .carousel { grid-auto-columns: 78vw; }
