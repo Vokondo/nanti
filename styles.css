@@ -237,6 +237,7 @@ body.no-scroll { overflow: hidden; }
   background: #2a2724;
 }
 .slide-art .ph-label { background: rgba(13,12,11,.5); border-color: #4a443d; color: #8f877c; }
+.slide-art img[src$="service-1-lifestyle.jpg"] { object-position: center 18%; }
 .slide::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: linear-gradient(to top, rgba(13,12,11,.95) 0%, rgba(13,12,11,.88) 38%, rgba(13,12,11,.55) 60%, rgba(13,12,11,.12) 80%, rgba(13,12,11,0) 92%);
