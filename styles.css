@@ -295,9 +295,9 @@ button { font: inherit; cursor: pointer; }
 
 
 /* one car (car.html): the car on a lavender stage (left); a close-up and a small details panel (right) */
-.car-show { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr); min-height: calc(100vh - 68px); margin-top: 68px; background: var(--cream); }
-.car-stage { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(16px, 2vw, 28px); padding: clamp(32px, 4vw, 64px) var(--gutter) clamp(40px, 5vw, 72px); background: #e1dbf5; }   /* same lavender as the vehicle photos */
-.car-main { width: 100%; max-width: 900px; aspect-ratio: 16 / 9; background: transparent; }
+.car-show { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr); align-items: stretch; margin-top: 68px; background: var(--cream); }   /* both columns end together */
+.car-stage { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(8px, 1.4vw, 20px); padding: clamp(16px, 2.4vw, 40px) var(--gutter) clamp(20px, 2.8vw, 44px); background: #e1dbf5; }   /* a 16:9 card on every screen; same lavender as the vehicle photos */
+.car-main { flex: 1 1 0; min-height: 0; width: 100%; max-width: 900px; background: transparent; }   /* the photo fills the card above the name */
 .car-main img { object-fit: contain; }
 .car-name { text-align: center; display: grid; gap: 4px; }
 .car-name h1 { font-size: var(--h2); line-height: 1.05; letter-spacing: var(--track-tight); font-weight: 500; margin-bottom: 6px; }
@@ -317,13 +317,7 @@ button.car-tile[aria-pressed="true"]::after { content: ""; position: absolute; i
 .car-tile.crop-rear img { transform: scale(2.3); transform-origin: 88% 48%; }
 .car-tile.crop-side img { transform: scale(2.4); transform-origin: 58% 38%; }
 .car-tile.crop-whole img { object-fit: contain; transform: scale(1.1); }
-.car-panel { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 28px; padding: clamp(24px, 3vw, 40px); background: var(--cream); }
-.car-tabs { display: flex; flex-direction: column; gap: 2px; }
-.car-tabs [role="tab"] { position: relative; padding: 6px 0 6px 14px; border: 0; background: none; text-align: left; font-size: var(--fs-sm); color: var(--muted); cursor: pointer; transition: color .2s; }
-.car-tabs [role="tab"][hidden] { display: none; }
-.car-tabs [role="tab"]:hover, .car-tabs [aria-selected="true"] { color: var(--ink); }
-.car-tabs [aria-selected="true"]::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; background: var(--brand); }
-.car-tabs [role="tab"]:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.car-panel { display: grid; padding: clamp(20px, 2vw, 28px); background: var(--cream); }
 .car-panes { display: grid; grid-template-rows: 1fr auto; gap: 28px; }
 .car-pane { grid-area: 1 / 1; display: grid; gap: 20px; align-content: start; }
 .car-pane[hidden] { display: grid; visibility: hidden; }   /* all tabs share one cell, so the panel keeps the tallest tab's height and doesn't jump */
@@ -337,13 +331,6 @@ button.car-tile[aria-pressed="true"]::after { content: ""; position: absolute; i
 .car-specs dt { color: var(--muted); }
 .car-specs dt { flex: none; }
 .car-specs dd { margin: 0 0 0 auto; font-weight: 500; text-align: right; max-width: 34ch; }
-/* narrow desktops: the right column is slim, so the menu goes above the details */
-@media (min-width: 901px) and (max-width: 1200px) {
-  .car-panel { grid-template-columns: 1fr; gap: 20px; }
-  .car-tabs { flex-direction: row; gap: 20px; border-bottom: 1px solid var(--line); }
-  .car-tabs [role="tab"] { padding: 8px 0 10px; }
-  .car-tabs [aria-selected="true"]::before { left: 0; right: 0; top: auto; bottom: -1px; width: auto; height: 2px; }
-}
 @media (max-width: 420px) {
   .car-specs div { flex-direction: column; gap: 2px; }
   .car-specs dd { margin-left: 0; text-align: left; }
@@ -351,20 +338,15 @@ button.car-tile[aria-pressed="true"]::after { content: ""; position: absolute; i
 .car-book { width: 100%; }
 @media (max-width: 900px) {
   .car-show { grid-template-columns: 1fr; min-height: 0; }
-  .car-stage { aspect-ratio: 16 / 9; gap: 8px; padding: 16px var(--gutter) 20px; }   /* phones/tablets: the car card is 16:9 */
-  .car-main { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+  .car-stage { aspect-ratio: 16 / 9; }   /* phones/tablets: the car card is 16:9 */
   .car-name h1 { margin-bottom: 2px; }
+  .car-side { grid-template-rows: auto auto; }
+  .car-mosaic.is-crops { display: none; }   /* phones/tablets: skip crops that only repeat the main photo */
 }
 @media (max-width: 640px) {
   .car-name { gap: 2px; }
   .car-name h1 { font-size: var(--fs-h3); margin: 0; }
   .car-rate { font-size: var(--fs-base); }
-  .car-side { grid-template-rows: auto auto; }
-  .car-mosaic.is-crops { display: none; }   /* phones: skip crops that only repeat the main photo */
-  .car-panel { grid-template-columns: 1fr; gap: 20px; }
-  .car-tabs { flex-direction: row; gap: 20px; border-bottom: 1px solid var(--line); overflow-x: auto; }
-  .car-tabs [role="tab"] { padding: 8px 0 10px; white-space: nowrap; }
-  .car-tabs [aria-selected="true"]::before { left: 0; right: 0; top: auto; bottom: -1px; width: auto; height: 2px; }
 }
 
 /* the form, summary and confirmation sit on black, like the contact form */

@@ -71,31 +71,6 @@ $('carMosaic').addEventListener('click', e => {
   if (b) showMain(b.dataset.src, `${car.year} ${model.name}`);
 });
 
-// ---------- tabs ----------
-const tabs = [...document.querySelectorAll('.car-tabs [role="tab"]')];
-function selectTab(tab) {
-  tabs.forEach(t => {
-    const on = t === tab;
-    t.setAttribute('aria-selected', on);
-    t.tabIndex = on ? 0 : -1;
-    $(t.getAttribute('aria-controls')).hidden = !on;
-  });
-}
-document.querySelector('.car-tabs').addEventListener('click', e => {
-  const t = e.target.closest('[role="tab"]');
-  if (t) selectTab(t);
-});
-document.querySelector('.car-tabs').addEventListener('keydown', e => {
-  const shown = tabs.filter(t => !t.hidden);
-  const i = shown.indexOf(document.activeElement);
-  if (i < 0) return;
-  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key];
-  if (!step) return;
-  e.preventDefault();
-  const next = shown[(i + step + shown.length) % shown.length];
-  next.focus();
-  selectTab(next);
-});
 
 function renderCar() {
   const name = `${car.year} ${model.name}`;
