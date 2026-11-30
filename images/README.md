@@ -34,12 +34,12 @@ Until a file exists, the page shows a hatched placeholder with the filename.
 | `partner-business-2.jpg` | Partner page · Businesses · large photo | 1600 × 1200 | Buses at an event |
 | `partner-band.jpg` | Partner page · "We keep it moving" band | 1920 × 1080 | Accra traffic / Nanti fleet |
 | `contact-cta.jpg` | Contact page · "Book a vehicle" card under the contact details | 1920 × 1080 | A Nanti vehicle and driver ready for a trip |
-| `standard-1.png` | How we work · Vehicles | Square, transparent PNG | Shuttle and inspection checklist |
-| `standard-2.png` | How we work · Crew | Square, transparent PNG | Steering wheel and training certificate |
-| `standard-3.png` | How we work · Tracking | Square, transparent PNG | Shuttle position on a phone map |
-| `standard-4.png` | How we work · Payments | Square, transparent PNG | Itemized trip quote |
-| `standard-5.png` | How we work · Booking | Square, transparent PNG | WhatsApp chat and booking calendar |
-| `standard-6.png` | How we work · Servicing | Square, transparent PNG | Service log and tools |
+| `standard-1.png` | How we work · Vehicles | 720 × 720, transparent PNG | Shuttle and inspection checklist |
+| `standard-2.png` | How we work · Crew | 720 × 720, transparent PNG | Steering wheel and training certificate |
+| `standard-3.png` | How we work · Tracking | 720 × 720, transparent PNG | Shuttle position on a phone map |
+| `standard-4.png` | How we work · Payments | 720 × 720, transparent PNG | Itemized trip quote |
+| `standard-5.png` | How we work · Booking | 720 × 720, transparent PNG | WhatsApp chat and booking calendar |
+| `standard-6.png` | How we work · Servicing | 720 × 720, transparent PNG | Service log and tools |
 
 Photos are cropped to fill (`object-fit: cover`), so keep the subject near the centre.
 To use `.png` or `.webp` instead, change the matching `src="images/…"` in `index.html`.

@@ -75,7 +75,7 @@ function renderVehicles(filter = activeFilter, keepPage = false) {
     <article class="vcard">
       <div class="media">
         <span class="ph-label">vehicle-${v.id}.jpg<br />1600 × 1000</span>
-        <img src="images/vehicle-${v.id}.jpg" alt="${v.name}" loading="lazy" onerror="this.remove()" />
+        <img src="images/vehicle-${v.id}.jpg" alt="${v.name}" loading="lazy" decoding="async" onerror="this.remove()" />
       </div>
       <div class="vcard-body">
         <div>
