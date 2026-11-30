@@ -136,7 +136,7 @@ function updateSummary() {
   $('sumReturn').textContent = legLine(form.toCity.value, form.retToCity.value, retStops.values());
   $('sumDays').textContent = days();
   $('sumDates').textContent = tripDates();
-  $('bookingTotal').textContent = cedi(car.price * days());
+  document.querySelectorAll('.js-total').forEach(t => { t.textContent = cedi(car.price * days()); });
 }
 
 function renderCar() {

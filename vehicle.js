@@ -1,7 +1,8 @@
 // =====================================================================
 //  One vehicle model page: vehicle.html?id=<model>
 //  Shows the model and the actual cars under it (from vehicle-data.js).
-//  "Book" on a car opens its booking page: book.html?model=<model>&car=<n>.
+//  "View car" opens that car's photos and details: car.html?model=<model>&car=<n>,
+//  which links on to its booking page.
 // =====================================================================
 
 const model = VEHICLES.find(v => v.id === new URLSearchParams(location.search).get('id'));
@@ -45,7 +46,7 @@ function renderModel() {
           <h3>${u.year} ${model.name}</h3>
           <p class="vcard-meta"><span>${u.colour} · ${u.area}</span><span class="vcard-price"><strong>${cedi(u.price)}</strong>/day</span></p>
         </div>
-        <a class="btn btn-accent" href="book.html?model=${model.id}&amp;car=${i + 1}">Book</a>
+        <a class="btn btn-accent" href="car.html?model=${model.id}&amp;car=${i + 1}">View car</a>
       </div>
     </article>`).join('');
 }

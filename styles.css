@@ -207,15 +207,15 @@ button { font: inherit; cursor: pointer; }
 .book-head { display: grid; gap: 12px; max-width: 820px; }
 .book-head h1 { font-size: var(--h1); line-height: .95; letter-spacing: var(--track-tight); font-weight: 500; text-wrap: balance; }
 .book .vehicles-sub { color: #4a4560; font-size: var(--fs-lead); }
-.book-grid { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(320px, 1fr); gap: clamp(32px, 5vw, 88px); align-items: start; }
+.book-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 380px); gap: clamp(32px, 5vw, 88px); align-items: start; }
 .book-grid[hidden] { display: none; }
 .book-form { display: grid; }
 .book-part { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 16px 32px; padding: 28px 0 32px; border-top: 1px solid var(--line); }
 .book-part:first-child { padding-top: 24px; }
 .book-part h2 { font-size: var(--fs-h3); letter-spacing: var(--track-snug); font-weight: 500; }
-.book-summary { position: sticky; top: 84px; display: grid; background: #fff; border: 1px solid var(--line); }
-.book-car-art { aspect-ratio: 16 / 10; }
-.book-sum-body { display: grid; gap: 24px; padding: clamp(20px, 2vw, 28px); }
+.book-summary { display: grid; background: #fff; border: 1px solid var(--line); }   /* scrolls with the page; the send step is at the end of the form */
+.book-car-art { aspect-ratio: 16 / 9; }
+.book-sum-body { display: grid; gap: 20px; padding: 20px; }
 .book-car { display: grid; gap: 4px; }
 .book-car-head { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
 .book-car h2 { font-size: var(--fs-h3); letter-spacing: var(--track-snug); font-weight: 500; }
@@ -223,11 +223,11 @@ button { font: inherit; cursor: pointer; }
 .sum-change { flex: none; font-size: var(--fs-sm); color: var(--muted); transition: color .2s; }
 .sum-change:hover { color: var(--accent); }
 /* summary rows: label and value only, one rule above and below the group */
-.book-summary .book-rows { gap: 10px; padding: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.book-summary .book-rows { gap: 8px; padding: 16px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
 .book-summary .book-rows div { padding: 0; border: 0; }
 .book-total { display: grid; gap: 6px; }
 .book-total p:first-child { font-size: var(--fs-sm); color: var(--muted); }
-.book-total .booking-total { font-size: var(--h2); line-height: 1; letter-spacing: var(--track-tight); font-weight: 500; }
+.book-total .booking-total { font-size: var(--fs-lead-lg); line-height: 1; letter-spacing: var(--track-tight); font-weight: 500; }
 .book-note { font-size: var(--fs-xs); line-height: 1.5; color: var(--muted); }
 .book-rows { margin: 0; display: grid; }
 .book-rows div[hidden] { display: none; }
@@ -235,6 +235,12 @@ button { font: inherit; cursor: pointer; }
 .book-rows dt { color: var(--muted); }
 .book-rows dd { margin: 0; text-align: right; font-weight: 500; }
 .book-send { width: 100%; }
+/* the send step closes the form: total, button, deposit note (lined up with the fields) */
+.book-submit { display: grid; grid-template-columns: minmax(0, 200px) minmax(0, 1fr); gap: 16px 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+.book-submit > * { grid-column: 2; }
+.book-submit-total { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; }
+.book-submit-total p:first-child { font-size: var(--fs-sm); color: var(--muted); }
+.book-submit-total .booking-total { font-size: var(--fs-lead-lg); line-height: 1; letter-spacing: var(--track-tight); font-weight: 500; }
 .book-done { max-width: 640px; display: grid; gap: 16px; padding-top: 24px; border-top: 1px solid var(--line); }
 .book-done[hidden] { display: none; }
 .book-done h2 { font-size: var(--h2); line-height: 1; letter-spacing: var(--track-tight); }
@@ -288,6 +294,79 @@ button { font: inherit; cursor: pointer; }
 .booking-fields .return-when { padding: 0; }
 
 
+/* one car (car.html): the car on a lavender stage (left); a close-up and a small details panel (right) */
+.car-show { display: grid; grid-template-columns: minmax(0, 1.55fr) minmax(340px, 1fr); min-height: calc(100vh - 68px); margin-top: 68px; background: var(--cream); }
+.car-stage { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: clamp(16px, 2vw, 28px); padding: clamp(32px, 4vw, 64px) var(--gutter) clamp(40px, 5vw, 72px); background: #e1dbf5; }   /* same lavender as the vehicle photos */
+.car-main { width: 100%; max-width: 900px; aspect-ratio: 16 / 9; background: transparent; }
+.car-main img { object-fit: contain; }
+.car-name { text-align: center; display: grid; gap: 4px; }
+.car-name h1 { font-size: var(--h2); line-height: 1.05; letter-spacing: var(--track-tight); font-weight: 500; margin-bottom: 6px; }
+.car-rate { font-size: var(--fs-h3); letter-spacing: var(--track-snug); font-weight: 500; }
+.car-rate-note { font-size: var(--fs-xs); color: var(--muted); }
+.car-side { display: grid; grid-template-rows: auto 1fr; align-content: start; }
+/* mosaic of 5 photos: one large tile, four small ones; tiles without their own photo show crops of the main one */
+.car-mosaic { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px; background: var(--cream); }
+.car-tile { aspect-ratio: 1; min-height: 0; padding: 0; border: 0; border-radius: 0; background: #e1dbf5; }   /* square tiles; the first spans 2×2 */
+.car-tile:first-child { grid-column: span 2; grid-row: span 2; }
+button.car-tile { cursor: zoom-in; }
+button.car-tile img { transition: transform .4s ease; }
+button.car-tile:hover img { transform: scale(1.04); }
+button.car-tile[aria-pressed="true"]::after { content: ""; position: absolute; inset: 0; z-index: 2; box-shadow: inset 0 0 0 2px var(--brand); }   /* the photo shown large */
+.car-tile.crop-front img { transform: scale(1.9); transform-origin: 24% 58%; }
+.car-tile.crop-wheel img { transform: scale(2.8); transform-origin: 30% 72%; }
+.car-tile.crop-rear img { transform: scale(2.3); transform-origin: 88% 48%; }
+.car-tile.crop-side img { transform: scale(2.4); transform-origin: 58% 38%; }
+.car-tile.crop-whole img { object-fit: contain; transform: scale(1.1); }
+.car-panel { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 28px; padding: clamp(24px, 3vw, 40px); background: var(--cream); }
+.car-tabs { display: flex; flex-direction: column; gap: 2px; }
+.car-tabs [role="tab"] { position: relative; padding: 6px 0 6px 14px; border: 0; background: none; text-align: left; font-size: var(--fs-sm); color: var(--muted); cursor: pointer; transition: color .2s; }
+.car-tabs [role="tab"][hidden] { display: none; }
+.car-tabs [role="tab"]:hover, .car-tabs [aria-selected="true"] { color: var(--ink); }
+.car-tabs [aria-selected="true"]::before { content: ""; position: absolute; left: 0; top: 7px; bottom: 7px; width: 2px; background: var(--brand); }
+.car-tabs [role="tab"]:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+.car-panes { display: grid; grid-template-rows: 1fr auto; gap: 28px; }
+.car-pane { grid-area: 1 / 1; display: grid; gap: 20px; align-content: start; }
+.car-pane[hidden] { display: grid; visibility: hidden; }   /* all tabs share one cell, so the panel keeps the tallest tab's height and doesn't jump */
+.car-book { grid-area: 2 / 1; align-self: end; }
+.car-good { font-size: var(--fs-base); line-height: 1.45; color: #4a4560; max-width: 40ch; }
+.car-specs { margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.car-specs div:nth-child(odd) { padding-right: 20px; }
+.car-specs div:nth-child(even) { padding-left: 20px; border-left: 1px solid var(--line); }   /* line between the two columns */
+.car-specs div { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 12px; padding: 9px 0; border-bottom: 1px solid var(--line); font-size: var(--fs-sm); }
+.car-specs div:nth-child(-n+2) { padding-top: 0; }
+.car-specs dt { color: var(--muted); }
+.car-specs dt { flex: none; }
+.car-specs dd { margin: 0 0 0 auto; font-weight: 500; text-align: right; max-width: 34ch; }
+/* narrow desktops: the right column is slim, so the menu goes above the details */
+@media (min-width: 901px) and (max-width: 1200px) {
+  .car-panel { grid-template-columns: 1fr; gap: 20px; }
+  .car-tabs { flex-direction: row; gap: 20px; border-bottom: 1px solid var(--line); }
+  .car-tabs [role="tab"] { padding: 8px 0 10px; }
+  .car-tabs [aria-selected="true"]::before { left: 0; right: 0; top: auto; bottom: -1px; width: auto; height: 2px; }
+}
+@media (max-width: 420px) {
+  .car-specs div { flex-direction: column; gap: 2px; }
+  .car-specs dd { margin-left: 0; text-align: left; }
+}
+.car-book { width: 100%; }
+@media (max-width: 900px) {
+  .car-show { grid-template-columns: 1fr; min-height: 0; }
+  .car-stage { aspect-ratio: 16 / 9; gap: 8px; padding: 16px var(--gutter) 20px; }   /* phones/tablets: the car card is 16:9 */
+  .car-main { flex: 1 1 0; min-height: 0; aspect-ratio: auto; }
+  .car-name h1 { margin-bottom: 2px; }
+}
+@media (max-width: 640px) {
+  .car-name { gap: 2px; }
+  .car-name h1 { font-size: var(--fs-h3); margin: 0; }
+  .car-rate { font-size: var(--fs-base); }
+  .car-side { grid-template-rows: auto auto; }
+  .car-mosaic.is-crops { display: none; }   /* phones: skip crops that only repeat the main photo */
+  .car-panel { grid-template-columns: 1fr; gap: 20px; }
+  .car-tabs { flex-direction: row; gap: 20px; border-bottom: 1px solid var(--line); overflow-x: auto; }
+  .car-tabs [role="tab"] { padding: 8px 0 10px; white-space: nowrap; }
+  .car-tabs [aria-selected="true"]::before { left: 0; right: 0; top: auto; bottom: -1px; width: auto; height: 2px; }
+}
+
 /* the form, summary and confirmation sit on black, like the contact form */
 .book-band { background: var(--night); color: var(--cream); --accent: var(--brand-light); padding: var(--section-y) var(--gutter); color-scheme: dark; }
 .book-band .book-part, .book-band .book-done { border-top-color: #2f2c28; }
@@ -302,6 +381,8 @@ button { font: inherit; cursor: pointer; }
 .book-band .sum-change:hover { color: var(--cream); }
 .book-band .route { --line-c: #3a3530; --dot-end: var(--cream); --dot-stop: #8f877c; }
 .book-band .return-leg { border-top-color: #2f2c28; }
+.book-band .book-submit { border-top-color: #2f2c28; }
+.book-band .book-submit-total p:first-child { color: #8f877c; }
 .book-band .route-note, .book-band .add-stop .opt, .book-band .field-note { color: #8f877c; }
 .book-band .route-note span { color: var(--cream); }
 .book-band .book-rows div[hidden] { display: none; }
@@ -319,11 +400,12 @@ button { font: inherit; cursor: pointer; }
 .book-band .btn-outline { color: var(--cream); border-color: #5a524a; }
 .book-band .btn-outline:hover { background: var(--cream); color: var(--ink); border-color: var(--cream); }
 @media (max-width: 1100px) {
-  .book-part { grid-template-columns: 1fr; }
+  .book-part, .book-submit { grid-template-columns: 1fr; }
+  .book-submit > * { grid-column: 1; }
 }
 @media (max-width: 900px) {
   .book-grid { grid-template-columns: 1fr; }
-  .book-summary { position: static; }
+  .book-summary { order: -1; }   /* phones: see the car and price first, then fill in the form */
 }
 @media (max-width: 760px) {
   .model-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -497,6 +579,15 @@ button { font: inherit; cursor: pointer; }
 /* page head: title + two path cards */
 .partner-head { padding: clamp(110px, 12vw, 150px) var(--gutter) clamp(40px, 5vw, 72px); }
 .partner-head h1 { font-size: var(--h1); line-height: .95; letter-spacing: var(--track-tight); font-weight: 500; }
+/* page headers: title on the left, intro on the right, bottoms lined up (Services, Partner, Contact, All vehicles) */
+.vehicles-head > div.head-split { flex: 1; display: flex; max-width: none; }
+.head-split { display: flex; justify-content: space-between; align-items: flex-end; gap: clamp(24px, 5vw, 80px); }
+.head-split h1 { flex: none; }
+.head-split > p { margin: 0 0 .35em; max-width: 480px; }
+@media (max-width: 760px) {
+  .head-split, .vehicles-head > div.head-split { display: block; }
+  .head-split > p { margin: 16px 0 0; max-width: 620px; }
+}
 .partner-sub { margin-top: 16px; max-width: 620px; color: #4a4560; font-size: var(--fs-lead); }
 /* Full-width split: two options side by side with a divider (fixed 50/50, no resizing on hover) */
 .path-split { display: flex; width: 100%; height: clamp(520px, 78vh, 820px); background: var(--night); overflow: hidden; }
