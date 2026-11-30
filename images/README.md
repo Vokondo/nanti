@@ -25,6 +25,7 @@ Until a file exists, the page shows a hatched placeholder with the filename.
 | `vehicle-urvan.jpg` | All vehicles page · Nissan Urvan | 1600 × 1000 | The actual vehicle |
 | `vehicle-rosa.jpg` | All vehicles page · Mitsubishi Rosa | 1600 × 1000 | The actual vehicle |
 | `fleet.jpg` | Fleet owners card ("Know what your vehicle really earns") | 1920 × 1080 | Trotro or taxi owner with their vehicle / phone report |
+| `contact-band.jpg` | Contact page photo card ("Need a ride for your next trip?") | 1920 × 1080 | A Nanti vehicle picking up passengers |
 | `partner-drivers.jpg` | Partner page · "Drive with Nanti" card | 1600 × 1200 | A Nanti driver beside their vehicle |
 | `partner-business.jpg` | Partner page · "Work with Nanti" card | 1600 × 1200 | School or business staff with a Nanti bus |
 | `partner-drivers-1.jpg` | Partner page · Drivers · small photo | 1200 × 900 | A driver at the wheel |
