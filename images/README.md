@@ -33,6 +33,7 @@ Until a file exists, the page shows a hatched placeholder with the filename.
 | `partner-business-1.jpg` | Partner page · Businesses · small photo | 1200 × 900 | Staff boarding a Nanti bus |
 | `partner-business-2.jpg` | Partner page · Businesses · large photo | 1600 × 1200 | Buses at an event |
 | `partner-band.jpg` | Partner page · "We keep it moving" band | 1920 × 1080 | Accra traffic / Nanti fleet |
+| `contact-cta.jpg` | Contact page · "Book a vehicle" card under the contact details | 1920 × 1080 | A Nanti vehicle and driver ready for a trip |
 | `standard-1.png` | How we work · Vehicles | Square, transparent PNG | Shuttle and inspection checklist |
 | `standard-2.png` | How we work · Crew | Square, transparent PNG | Steering wheel and training certificate |
 | `standard-3.png` | How we work · Tracking | Square, transparent PNG | Shuttle position on a phone map |
