@@ -338,18 +338,6 @@ body.no-scroll { overflow: hidden; }
 .fleet-body p { color: #d9d3c8; font-size: var(--fs-lead); line-height: 1.45; max-width: 52ch; }
 .fleet-body .btn { margin-top: 4px; }
 
-/* ---------- charter ---------- */
-.charter { background: var(--cream); padding: var(--section-y) 0; }
-.steps { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; padding: 0 var(--gutter); }
-/* step cards: same build as the How we work cards (picture left, text right, thin border) */
-.step { display: grid; grid-template-columns: clamp(96px, 9vw, 140px) minmax(0, 1fr); align-items: center; gap: clamp(14px, 1.6vw, 24px); padding: 14px; background: #fff; border: 1px solid var(--line); }
-.step-art { aspect-ratio: 1; }
-.step-art img { object-fit: contain; }
-.step-copy { display: grid; gap: 6px; padding-right: 8px; }
-.step-copy span { color: var(--muted); }
-.step p { font-size: var(--fs-base); line-height: 1.4; letter-spacing: var(--track-snug); max-width: 44ch; }
-@media (max-width: 1180px) { .steps { grid-template-columns: 1fr; } }
-
 /* ---------- footer ---------- */
 .footer { background: var(--night); color: var(--cream); padding: 0 var(--gutter) 28px; }
 .signup { display: grid; grid-template-columns: 1fr 1.3fr; gap: 32px; padding: 72px 0; border-bottom: 1px solid #2a2724; }
