@@ -34,6 +34,9 @@ Until a file exists, the page shows a hatched placeholder with the filename.
 | `partner-business-2.jpg` | Partner page · Businesses · large photo | 1600 × 1200 | Buses at an event |
 | `partner-band.jpg` | Partner page · "We keep it moving" band | 1920 × 1080 | Accra traffic / Nanti fleet |
 | `contact-cta.jpg` | Contact page · "Book a vehicle" card under the contact details | 1920 × 1080 | A Nanti vehicle and driver ready for a trip |
+| `charter-step-1.png` | Home · Charter · Step 01 | Transparent PNG | WhatsApp request |
+| `charter-step-2.png` | Home · Charter · Step 02 | Transparent PNG | Charter coach and approved quote |
+| `charter-step-3.png` | Home · Charter · Step 03 | Transparent PNG | Deposit confirmation |
 | `standard-1.png` | How we work · Vehicles | 720 × 720, transparent PNG | Shuttle and inspection checklist |
 | `standard-2.png` | How we work · Crew | 720 × 720, transparent PNG | Steering wheel and training certificate |
 | `standard-3.png` | How we work · Tracking | 720 × 720, transparent PNG | Shuttle position on a phone map |

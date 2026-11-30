@@ -339,15 +339,13 @@ body.no-scroll { overflow: hidden; }
 .fleet-body .btn { margin-top: 4px; }
 
 /* ---------- charter ---------- */
-.charter { background: var(--cream); padding: var(--section-y) 0 0; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 0 var(--gutter); margin-bottom: 72px; }
-.step { display: grid; gap: 14px; align-content: start; border-top: 1px solid var(--ink); padding-top: 14px; }
+.charter { background: var(--cream); padding: var(--section-y) 0; }
+.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; padding: 0 var(--gutter); }
+.step { display: grid; gap: 14px; align-content: start; }
+.step-art { aspect-ratio: 4 / 3; }
+.step-art img { object-fit: contain; }
+.step-art + span { border-top: 1px solid var(--ink); padding-top: 14px; }
 .step p { font-size: var(--fs-lead); line-height: 1.3; letter-spacing: var(--track-snug); max-width: 360px; }
-.marquee { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); overflow: hidden; padding: 30px 0; }
-.marquee-track { display: flex; width: max-content; animation: slide 36s linear infinite; }
-.marquee-track span { font-size: var(--fs-lead-lg); font-weight: 500; letter-spacing: var(--track-snug); padding: 0 clamp(28px, 4vw, 64px); white-space: nowrap; }
-.marquee:hover .marquee-track { animation-play-state: paused; }
-@keyframes slide { to { transform: translateX(-50%); } }
 
 /* ---------- footer ---------- */
 .footer { background: var(--night); color: var(--cream); padding: 0 var(--gutter) 28px; }
@@ -500,7 +498,7 @@ body.no-scroll { overflow: hidden; }
   .carousel { grid-auto-columns: 86vw; gap: 12px; }
   .slide { aspect-ratio: 4 / 5; }
   .ticks { overflow: hidden; }
-    .steps { grid-template-columns: 1fr; margin-bottom: 48px; }
+  .steps { grid-template-columns: 1fr; }
   .field { flex-wrap: wrap; }
   .field select { max-width: none; width: 100%; border-right: 0; border-bottom: 1px solid var(--line); }
   .field .btn { width: 100%; margin-top: 4px; }
@@ -539,7 +537,6 @@ body.no-scroll { overflow: hidden; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .marquee-track { animation: none; }
 }
 
 /* ============ VEHICLES (mobile): one card per row, homepage shows 4 ============ */
