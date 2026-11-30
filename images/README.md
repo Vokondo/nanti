@@ -47,4 +47,7 @@ After adding photos, update each `alt` text in `index.html` to describe the actu
 
 The WhatsApp number for bookings and partner forms is set once in `config.js`.
 
-Vehicle names, prices and photos are set in the `VEHICLES` list at the top of `vehicles.js`; a vehicle with id `x` uses `images/vehicle-x.jpg`.
+Vehicle models, prices and photos are set in the `VEHICLES` list in `vehicle-data.js`; a model with id `x` uses `images/vehicle-x.jpg`.
+Each model has its own page (`vehicle.html?id=x`) listing the actual cars under it, set in the `UNITS` list in the same file.
+A car's photo is `images/vehicle-x-1.jpg`, `vehicle-x-2.jpg` and so on, in list order (1600 × 1000). Until it exists, the car shows the model photo.
+The same photo shows on that car's booking page (`book.html?model=x&car=1`).

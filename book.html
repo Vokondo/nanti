@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Book a vehicle — Nanti</title>
+  <meta name="description" content="Book a Nanti vehicle with a trained driver in Accra. Send your trip details and we confirm on WhatsApp." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=132" />
+  <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="brand/favicon-192.png" />
+  <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
+</head>
+<body>
+
+<!-- ============ NAV ============ -->
+<header class="nav nav-light" id="top">
+  <a class="logo" href="index.html" aria-label="Nanti home">
+    <img class="logo-dark" src="brand/logo-indigo.png" alt="nanti" width="730" height="198" />
+    <img class="logo-light" src="brand/logo-white.png" alt="" width="730" height="198" />
+  </a>
+  <nav class="nav-links" id="navLinks" aria-label="Main">
+    <a href="services.html">Services</a>
+    <a class="nav-desktop" href="vehicles.html">Charter</a>
+    <a href="partner.html">Partner with us</a>
+    <a class="nav-mobile nav-mobile-md" href="contact.html">Contact</a>
+    <a class="nav-mobile nav-mobile-sm" href="vehicles.html">Book a ride</a>
+  </nav>
+  <div class="nav-right">
+    <a class="nav-plain" href="contact.html">Contact</a>
+    <a class="btn btn-dark" href="vehicles.html">Book a ride</a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- ============ BOOKING ============
+     book.html?model=<model>&car=<n>  (n = 1, 2, 3 … the car's place in its model's list in vehicle-data.js)
+     Filled in by book.js. Sending opens WhatsApp with the booking request. -->
+<main class="book" id="book">
+  <div class="book-top">
+  <div class="book-head">
+    <h1 id="bookTitle">Book vehicle</h1>
+    <p class="vehicles-sub" id="bookMeta"></p>
+  </div>
+  </div>
+
+  <div class="book-band">
+  <div class="book-grid" id="bookGrid">
+    <form class="book-form" id="bookingForm">
+      <section class="book-part" aria-labelledby="partYou">
+        <h2 id="partYou">Your details</h2>
+        <div class="booking-fields">
+          <label>Your name
+            <input type="text" name="name" autocomplete="name" required />
+          </label>
+          <label>Phone number
+            <input type="tel" name="phone" autocomplete="tel" placeholder="024 000 0000" required />
+          </label>
+        </div>
+      </section>
+
+      <section class="book-part" aria-labelledby="partRoute">
+        <h2 id="partRoute">Route</h2>
+        <div class="booking-fields">
+          <fieldset class="full seg" aria-label="Journey">
+            <label><input type="radio" name="journey" value="One way" checked /><span>One way</span></label>
+            <label><input type="radio" name="journey" value="Round trip" /><span>Round trip</span></label>
+          </fieldset>
+
+          <datalist id="cityList">
+              <option value="Accra"></option>
+              <option value="Tema"></option>
+              <option value="Kasoa"></option>
+              <option value="Aburi"></option>
+              <option value="Koforidua"></option>
+              <option value="Cape Coast"></option>
+              <option value="Takoradi"></option>
+              <option value="Kumasi"></option>
+              <option value="Ho"></option>
+              <option value="Sunyani"></option>
+              <option value="Tamale"></option>
+            </datalist>
+          <div class="full route" id="route">
+            <div class="route-row route-end">
+              <span class="route-dot" aria-hidden="true"></span>
+              <div class="route-fields">
+                <label>From
+                  <input type="text" name="fromCity" list="cityList" placeholder="e.g. Accra" autocomplete="address-level2" required />
+                </label>
+                <label>Pickup location
+                  <input type="text" name="pickup" placeholder="e.g. East Legon, A&amp;C Mall" required />
+                </label>
+              </div>
+            </div>
+
+            <ol class="stops" id="stops" aria-label="Stops"></ol>
+
+            <div class="route-row route-add" id="addStopRow">
+              <span class="route-dot" aria-hidden="true"></span>
+              <button type="button" class="add-stop" id="addStop">Add a stop <span class="opt">(optional)</span></button>
+            </div>
+
+            <div class="route-row route-end">
+              <span class="route-dot" aria-hidden="true"></span>
+              <div class="route-fields">
+                <label>To
+                  <input type="text" name="toCity" list="cityList" placeholder="e.g. Kumasi" autocomplete="address-level2" required />
+                </label>
+                <label>Destination
+                  <input type="text" name="destination" placeholder="e.g. Kotoka Airport, Terminal 3" required />
+                </label>
+              </div>
+            </div>
+          </div>
+
+          <!-- return leg: shown for round trips; its own stops and drop-off -->
+          <fieldset class="full return-leg" id="returnFields" hidden disabled>
+            <h3 class="leg-title">Return journey</h3>
+            <div class="route" id="returnRoute">
+              <div class="route-row route-start">
+                <span class="route-dot" aria-hidden="true"></span>
+                <p class="route-note">Starts at <span id="retStart">your destination</span></p>
+              </div>
+
+              <ol class="stops" id="returnStops" aria-label="Return stops"></ol>
+
+              <div class="route-row route-add" id="addReturnStopRow">
+                <span class="route-dot" aria-hidden="true"></span>
+                <button type="button" class="add-stop" id="addReturnStop">Add a stop <span class="opt">(optional)</span></button>
+              </div>
+
+              <div class="route-row route-end">
+                <span class="route-dot" aria-hidden="true"></span>
+                <div class="route-fields">
+                  <label>To
+                    <input type="text" name="retToCity" list="cityList" placeholder="e.g. Accra" required />
+                  </label>
+                  <label>Drop-off location
+                    <input type="text" name="retDropoff" placeholder="e.g. East Legon, A&amp;C Mall" required />
+                  </label>
+                  <p class="field-note full">Same as your pickup unless you change it.</p>
+                </div>
+              </div>
+            </div>
+          </fieldset>
+        </div>
+      </section>
+
+      <section class="book-part" aria-labelledby="partWhen">
+        <h2 id="partWhen">When</h2>
+        <div class="booking-fields when-fields" id="whenFields">
+          <label>Date
+            <input type="date" name="date" required />
+          </label>
+          <label>Pickup time
+            <input type="time" name="time" value="08:00" required />
+          </label>
+          <label id="daysField">Days
+            <input type="number" name="days" min="1" value="1" required />
+          </label>
+          <div class="full booking-fields return-when" id="returnWhen" hidden>
+            <label>Return date
+              <input type="date" name="returnDate" required disabled />
+            </label>
+            <label>Return pickup time
+              <input type="time" name="returnTime" value="17:00" required disabled />
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="book-part" aria-labelledby="partTrip">
+        <h2 id="partTrip">Trip details</h2>
+        <div class="booking-fields">
+          <label>Trip type
+            <select name="tripType">
+              <option>Airport transfer</option>
+              <option>Wedding</option>
+              <option>Church / conference</option>
+              <option>Tour / outing</option>
+              <option>Daily hire</option>
+              <option>Other</option>
+            </select>
+          </label>
+          <label>Passengers
+            <input type="number" name="passengers" min="1" value="1" required />
+          </label>
+          <label class="full">Notes (optional)
+            <textarea name="notes" rows="3" placeholder="Luggage, child seats, anything else we should know"></textarea>
+          </label>
+        </div>
+      </section>
+
+    </form>
+
+    <aside class="book-summary" aria-label="Booking summary">
+      <div class="book-car-art media" id="sumArt"></div>
+      <div class="book-sum-body">
+        <div class="book-car">
+          <div class="book-car-head">
+            <h2 id="sumName"></h2>
+            <a class="sum-change" id="sumChange" href="vehicles.html">Change car</a>
+          </div>
+          <p id="sumMeta"></p>
+        </div>
+        <dl class="book-rows">
+          <div><dt>Route</dt><dd id="sumRoute">Add your route</dd></div>
+          <div id="sumReturnRow" hidden><dt>Return</dt><dd id="sumReturn"></dd></div>
+          <div><dt>Daily rate</dt><dd id="sumRate"></dd></div>
+          <div><dt>Days</dt><dd id="sumDays">1</dd></div>
+          <div><dt>Dates</dt><dd id="sumDates">Choose a date</dd></div>
+        </dl>
+        <div class="book-total">
+          <p>Estimated total</p>
+          <p class="booking-total" id="bookingTotal">GH₵ 0</p>
+        </div>
+        <button type="submit" form="bookingForm" class="btn btn-accent btn-lg book-send">Send booking on WhatsApp</button>
+        <p class="book-note">A deposit confirms the booking; the balance is due before the trip. We reply on WhatsApp to confirm availability.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- shown after the request is sent -->
+  <div class="book-done" id="bookDone" hidden>
+    <h2>Booking request sent</h2>
+    <p>We reply on WhatsApp to confirm availability.</p>
+    <dl class="book-rows" id="doneRows"></dl>
+    <div class="book-done-actions">
+      <button class="btn btn-accent" type="button" id="resend">Open WhatsApp again</button>
+      <a class="btn btn-outline" href="vehicles.html">Back to all vehicles</a>
+    </div>
+  </div>
+  </div>
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="footer" id="contact">
+  <div class="signup">
+    <h3>Get a quote or join a waitlist</h3>
+    <form class="signup-form" id="signupForm">
+      <div class="field">
+        <select name="interest" aria-label="Interested in">
+          <option>Organization transport</option>
+          <option>Charter &amp; events</option>
+          <option>Last-mile delivery</option>
+          <option>Fleet tracking</option>
+          <option>Work &amp; pay financing</option>
+        </select>
+        <input type="email" name="email" placeholder="Enter your email" required aria-label="Email" />
+        <button class="btn btn-light" type="submit">Send</button>
+      </div>
+      <p class="mono tiny muted" id="formNote">We'll only use your email to reply about the service you chose.</p>
+    </form>
+  </div>
+
+  <div class="foot-cols">
+    <div>
+      <p class="mono tiny muted">Contact</p>
+      <p>Accra, Ghana</p>
+      <p><a href="https://wa.me/233000000000" target="_blank" rel="noopener">WhatsApp +233 00 000 0000</a></p>
+      <p><a href="mailto:hello@nanti.example">hello@nanti.example</a></p>
+    </div>
+    <div class="foot-links">
+      <div>
+        <p class="mono tiny muted">Services</p>
+        <a href="vehicles.html">Vehicles for hire</a>
+        <a href="vehicles.html">Charter &amp; events</a>
+        <a href="services.html#delivery">Last-mile delivery</a>
+        <a href="services.html#fleet-tracking">Fleet tracking</a>
+        <a href="services.html#work-and-pay">Work &amp; pay</a>
+      </div>
+      <div>
+        <p class="mono tiny muted">Nanti</p>
+        <a href="index.html#standards">How we work</a>
+        <a href="partner.html#business">Partner as a business</a>
+        <a href="partner.html#drivers">Drive with us</a>
+        <a href="contact.html">Contact</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="foot-brand">
+    <img class="wordmark" src="brand/logo-white.png" alt="nanti" width="730" height="198" loading="lazy" decoding="async" />
+  </div>
+  <div class="foot-legal mono tiny muted">
+    <span>Privacy</span><span>Terms of service</span><span>© 2026 Nanti. All rights reserved.</span>
+  </div>
+</footer>
+
+<script src="config.js?v=132"></script>
+<script src="vehicle-data.js?v=132"></script>
+<script src="book.js?v=132"></script>
+<script src="script.js?v=132"></script>
+</body>
+</html>

@@ -7,8 +7,8 @@
   <meta name="description" content="Nanti runs safe, tracked transport in Ghana: transport for organizations, charter and event shuttles, last-mile delivery, fleet tracking for owners, and work-and-pay vehicle financing." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=96" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=132" />
   <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="brand/favicon-192.png" />
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
@@ -82,66 +82,6 @@
     <a class="btn btn-outline" id="viewAllVehicles" href="vehicles.html"><span>View all</span></a>
   </div>
 </section>
-
-<!-- Booking form (opened from any vehicle card) -->
-<dialog class="booking" id="bookingDialog" aria-labelledby="bookingTitle">
-  <form class="booking-form" id="bookingForm">
-    <div class="booking-head">
-      <div>
-        <p class="mono tiny muted">Booking request</p>
-        <h3 id="bookingTitle">Book vehicle</h3>
-        <p class="mono tiny" id="bookingMeta"></p>
-      </div>
-      <button type="button" class="booking-close" id="bookingClose" aria-label="Close">×</button>
-    </div>
-
-    <div class="booking-fields">
-      <label>Trip type
-        <select name="tripType">
-          <option>Airport transfer</option>
-          <option>Wedding</option>
-          <option>Church / conference</option>
-          <option>Tour / outing</option>
-          <option>Daily hire</option>
-          <option>Other</option>
-        </select>
-      </label>
-      <label>Passengers
-        <input type="number" name="passengers" min="1" value="1" required />
-      </label>
-      <label>Date
-        <input type="date" name="date" required />
-      </label>
-      <label>Pickup time
-        <input type="time" name="time" value="08:00" required />
-      </label>
-      <label class="full">Pickup location
-        <input type="text" name="pickup" placeholder="e.g. East Legon, A&amp;C Mall" required />
-      </label>
-      <label class="full">Destination
-        <input type="text" name="destination" placeholder="e.g. Kotoka Airport, Terminal 3" required />
-      </label>
-      <label>Days
-        <input type="number" name="days" min="1" value="1" required />
-      </label>
-      <label>Your name
-        <input type="text" name="name" autocomplete="name" required />
-      </label>
-      <label class="full">Phone number
-        <input type="tel" name="phone" autocomplete="tel" placeholder="024 000 0000" required />
-      </label>
-    </div>
-
-    <div class="booking-foot">
-      <div>
-        <p class="mono tiny muted">Estimated total</p>
-        <p class="booking-total" id="bookingTotal">GH₵ 0</p>
-      </div>
-      <button type="submit" class="btn btn-accent">Send booking on WhatsApp</button>
-    </div>
-    <p class="mono tiny muted">A deposit confirms the booking; the balance is due before the trip. We reply on WhatsApp to confirm availability.</p>
-  </form>
-</dialog>
 
 <!-- ============ SERVICES CAROUSEL ============ -->
 <section class="services" id="services">
@@ -322,8 +262,9 @@
   </div>
 </footer>
 
-<script src="config.js?v=96"></script>
-<script src="vehicles.js?v=96"></script>
-<script src="script.js?v=96"></script>
+<script src="config.js?v=132"></script>
+<script src="vehicle-data.js?v=132"></script>
+<script src="vehicles.js?v=132"></script>
+<script src="script.js?v=132"></script>
 </body>
 </html>

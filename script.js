@@ -1,16 +1,23 @@
+// ---------- WhatsApp links use the number set in config.js ----------
+document.querySelectorAll('a[href^="https://wa.me/"]').forEach(a => {
+  a.href = a.href.replace(/^https:\/\/wa\.me\/\d*/, `https://wa.me/${NANTI_WHATSAPP}`);
+});
+
 // ---------- mobile menu ----------
 const nav = document.querySelector('.nav');
 const menuBtn = document.getElementById('menuBtn');
-menuBtn.addEventListener('click', () => {
-  const open = nav.classList.toggle('open');
+function setMenu(open) {
+  nav.classList.toggle('open', open);
   menuBtn.setAttribute('aria-expanded', open);
   document.body.style.overflow = open ? 'hidden' : '';
+}
+menuBtn.addEventListener('click', () => setMenu(!nav.classList.contains('open')));
+document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+// Esc closes the menu; so does widening the window past the phone/tablet layout
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && nav.classList.contains('open')) { setMenu(false); menuBtn.focus(); }
 });
-document.querySelectorAll('#navLinks a').forEach(a => a.addEventListener('click', () => {
-  nav.classList.remove('open');
-  menuBtn.setAttribute('aria-expanded', false);
-  document.body.style.overflow = '';
-}));
+window.addEventListener('resize', () => { if (innerWidth > 960 && nav.classList.contains('open')) setMenu(false); });
 
 // ---------- nav: solid background once scrolled ----------
 function updateNav() { nav.classList.toggle('scrolled', window.scrollY > 10); }
