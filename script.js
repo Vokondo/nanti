@@ -104,7 +104,7 @@ document.getElementById('signupForm')?.addEventListener('submit', e => {
 // ---------- smooth scrolling (mouse and trackpad; touch stays native) ----------
 const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const lenis = (!calm && window.Lenis) ? new Lenis({
-  lerp: 0.1,
+  lerp: 0.12,
   wheelMultiplier: 1,
   prevent: node => !!node.closest('dialog, .nav.open, [data-lenis-prevent]'),
 }) : null;
@@ -150,7 +150,7 @@ if (!calm && 'IntersectionObserver' in window) {
     if (!en.isIntersecting) return;
     en.target.classList.add('is-in');
     io.unobserve(en.target);
-  }), { rootMargin: '0px 0px -8% 0px' });
+  }), { rootMargin: '0px 0px -4% 0px' });
   const tag = () => {
     let row = new Map();   // siblings that arrive together follow one another slightly
     document.querySelectorAll(REVEAL).forEach(el => {
@@ -164,6 +164,25 @@ if (!calm && 'IntersectionObserver' in window) {
     });
   };
   tag();
-  // cards added later (vehicle lists, car photos) join in too
-  new MutationObserver(tag).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
+  // after a long jump (a link, the End key), show anything that was skipped over
+  addEventListener('scrollend', () => {
+    document.querySelectorAll('.reveal:not(.is-in)').forEach(el => {
+      if (el.getBoundingClientRect().top < innerHeight) { el.classList.add('is-in'); io.unobserve(el); }
+    });
+  });
+  // cards added later (vehicle lists, car photos) join in too, checked at most once a frame
+  let queued = false;
+  new MutationObserver(() => {
+    if (queued) return;
+    queued = true;
+    requestAnimationFrame(() => { queued = false; tag(); });
+  }).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
+}
+
+// ---------- photos fade in once loaded (the placeholder shows until then) ----------
+if (!calm) {
+  document.documentElement.classList.add('motion');
+  const done = img => img.classList.add('is-loaded');
+  document.querySelectorAll('.media img').forEach(img => { if (img.complete && img.naturalWidth) done(img); });
+  document.addEventListener('load', e => { if (e.target.tagName === 'IMG') done(e.target); }, true);
 }

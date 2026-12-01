@@ -226,7 +226,7 @@ form.addEventListener('submit', e => {
   $('doneRows').innerHTML = rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${esc(v)}</dd></div>`).join('');
   $('bookGrid').hidden = true;
   $('bookDone').hidden = false;
-  scrollTo({ top: 0, behavior: 'smooth' });
+  if (typeof lenis !== 'undefined' && lenis) lenis.scrollTo(0); else scrollTo({ top: 0, behavior: 'smooth' });
 });
 
 $('resend').addEventListener('click', () => sendToWhatsApp(lastMessage));
