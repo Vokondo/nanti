@@ -100,3 +100,70 @@ document.getElementById('signupForm')?.addEventListener('submit', e => {
   note.style.color = '#9d8bff';
   f.reset();
 });
+
+// ---------- smooth scrolling (mouse and trackpad; touch stays native) ----------
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const lenis = (!calm && window.Lenis) ? new Lenis({
+  lerp: 0.1,
+  wheelMultiplier: 1,
+  prevent: node => !!node.closest('dialog, .nav.open, [data-lenis-prevent]'),
+}) : null;
+if (lenis) {
+  const raf = t => { lenis.raf(t); requestAnimationFrame(raf); };
+  requestAnimationFrame(raf);
+  // in-page links glide to their section, landing below the fixed menu bar
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || a.getAttribute('href').length < 2) return;
+    const target = document.querySelector(a.getAttribute('href'));
+    if (!target) return;
+    e.preventDefault();
+    const sub = document.querySelector('.car-sub');
+    lenis.scrollTo(target, { offset: -(64 + (sub ? sub.offsetHeight : 0)), duration: 1.2 });
+    history.replaceState(null, '', a.getAttribute('href'));
+  });
+  // pause while the menu or a full-screen photo is open
+  let paused = false;
+  const syncPause = () => {
+    const p = nav.classList.contains('open') || !!document.querySelector('dialog[open]');
+    if (p === paused) return;            // only on a real change: start() would cut a glide short
+    paused = p;
+    p ? lenis.stop() : lenis.start();
+  };
+  new MutationObserver(syncPause).observe(nav, { attributes: true, attributeFilter: ['class'] });
+  document.querySelectorAll('dialog').forEach(d => new MutationObserver(syncPause).observe(d, { attributes: true, attributeFilter: ['open'] }));
+}
+
+// ---------- sections ease in as they scroll into view ----------
+const REVEAL = [
+  '.statement p', '.vehicles-head', '.section-head', '.vcard', '.card', '.fleet-card',
+  '.partner-head h1', '.partner-sub', '.path-split > *', '.pt-title', '.pt-media-row > *',
+  '.pt-split-row > *', '.pt-detail-copy', '.pt-detail-imgs', '.pt-band h2',
+  '.svc-photo', '.svc-body > h2', '.svc-item',
+  '.car-card', '.car-exact h2', '.car-specs', '.car-faq h2', '.car-acc', '.car-similar h2',
+  '.model-hero h1', '.model-facts', '.contact-way',
+].join(',');
+if (!calm && 'IntersectionObserver' in window) {
+  document.documentElement.classList.add('motion');
+  const seen = new WeakSet();
+  const io = new IntersectionObserver(entries => entries.forEach(en => {
+    if (!en.isIntersecting) return;
+    en.target.classList.add('is-in');
+    io.unobserve(en.target);
+  }), { rootMargin: '0px 0px -8% 0px' });
+  const tag = () => {
+    let row = new Map();   // siblings that arrive together follow one another slightly
+    document.querySelectorAll(REVEAL).forEach(el => {
+      if (seen.has(el)) return;
+      seen.add(el);
+      const n = row.get(el.parentNode) || 0;
+      row.set(el.parentNode, n + 1);
+      el.style.setProperty('--reveal-delay', `${Math.min(n, 3) * 80}ms`);
+      el.classList.add('reveal');
+      io.observe(el);
+    });
+  };
+  tag();
+  // cards added later (vehicle lists, car photos) join in too
+  new MutationObserver(tag).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
+}

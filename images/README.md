@@ -51,4 +51,16 @@ Vehicle models, prices and photos are set in the `VEHICLES` list in `vehicle-dat
 Each model has its own page (`vehicle.html?id=x`) listing the actual cars under it, set in the `UNITS` list in the same file.
 A car's photo is `images/vehicle-x-1.jpg`, `vehicle-x-2.jpg` and so on, in list order (1600 × 1000). Until it exists, the car shows the model photo.
 The same photo shows on that car's page (`car.html?model=x&car=1`) and booking page.
-A car's page shows a mosaic of 5 photos: `vehicle-x-1.jpg`, then `vehicle-x-1-2.jpg` … `vehicle-x-1-5.jpg` (front, inside, back, wheels…), 1600 × 1000. Until those exist, the mosaic shows crops of the main photo.
+A car's page shows every angle of that exact car, so customers know what will arrive (1600 × 1000 each):
+
+| File | Angle |
+|---|---|
+| `vehicle-x-1.jpg` | Front |
+| `vehicle-x-1-2.jpg` | Side |
+| `vehicle-x-1-3.jpg` | Back |
+| `vehicle-x-1-4.jpg` | Dashboard |
+| `vehicle-x-1-5.jpg` | Seats |
+| `vehicle-x-1-6.jpg` | Boot |
+
+Each photo is captioned with its angle. Until a car has its own photos, the model photo shows with a "Sample photo" label.
+Set each car's `plate` and `photosTaken` in `vehicle-data.js`; customers are told to check the plate when the car arrives.

@@ -1,10 +1,12 @@
 // =====================================================================
 //  One car: car.html?model=<model>&car=<n>
-//  Left: the car with its name and day rate. Right: a mosaic of 5 photos and a
-//  Details panel with "Book this car".
-//  Photos: images/vehicle-<model>-<n>.jpg is the main one; add up to four
-//  more as vehicle-<model>-<n>-2.jpg … -5.jpg. Mosaic tiles without a photo
-//  show crops of the main one. Clicking a photo shows it large on the left.
+//  Photo-led: sticky bar (name, sections, Book), the name, photo cards for
+//  every angle (front, side, back, dashboard, seats, boot), this exact car,
+//  then the terms and similar cars.
+//  Photos: images/vehicle-<model>-<n>.jpg (front), then -2 side, -3 back,
+//  -4 dashboard, -5 seats, -6 boot. Only photos that exist are shown; with none,
+//  the model photo is used and labelled as a sample.
+//  Arrows, a count and thumbnails appear only when there are several photos.
 // =====================================================================
 
 const params = new URLSearchParams(location.search);
@@ -18,9 +20,8 @@ const $ = id => document.getElementById(id);
 function showNotFound() {
   document.title = 'Vehicle not found — Nanti';
   $('carTitle').textContent = 'Vehicle not found';
-  $('carRate').innerHTML = '<a class="text-link" href="vehicles.html">See all vehicles</a>';
-  document.querySelector('.car-rate-note').remove();
-  $('carSide').remove();
+  $('carFacts').outerHTML = '<p class="car-missing"><a class="text-link" href="vehicles.html">See all vehicles</a></p>';
+  document.querySelectorAll('.car-sub, .car-photos, .car-exact, .car-faq, .car-similar').forEach(el => el.remove());
 }
 
 // Resolves with the src if the image loads, else null.
@@ -31,68 +32,132 @@ const tryImage = src => new Promise(res => {
   img.src = src;
 });
 
-const setImg = (el, src, alt) => { el.innerHTML = `<img src="${src}" alt="${alt}" decoding="async" />`; };
+// Each car's photos, in this order (file -1 is the front, -2 the side, and so on).
+const ANGLES = ['Front', 'Side', 'Back', 'Dashboard', 'Seats', 'Boot'];
 
-function showMain(src, alt) {
-  setImg($('carMain'), src, alt);
-  $('carMosaic').querySelectorAll('button').forEach(b => b.setAttribute('aria-pressed', b.dataset.src === src));
-}
-
-// crops of the main photo, used for mosaic tiles that have no photo of their own
-const CROPS = ['front', 'wheel', 'rear', 'side', 'whole'];
-
+// Photo cards: six slots, one per angle. A slot with its photo is a button that
+// opens the full-screen viewer; an empty slot shows the file name to add.
+// With no photos of this car at all, the Front card shows the model photo, labelled.
 async function loadPhotos(name) {
-  const base = `images/vehicle-${model.id}-${carNo}`;
-  $('carMain').innerHTML = `<span class="ph-label">vehicle-${model.id}-${carNo}.jpg<br />1600 × 1000</span>`;
-  const files = [`${base}.jpg`, ...[2, 3, 4, 5].map(n => `${base}-${n}.jpg`)];
-  const found = (await Promise.all(files.map(tryImage))).filter(Boolean);
-  const own = found.length;                      // the car's own photos
-  if (!own) {
-    const modelPhoto = await tryImage(`images/vehicle-${model.id}.jpg`);
-    if (modelPhoto) found.push(modelPhoto);
-  }
-  if (!found.length) return;                     // keep the placeholder
-  showMain(found[0], name);
+  const bento = $('carBento');
+  const file = n => `vehicle-${model.id}-${carNo}${n === 1 ? '' : `-${n}`}.jpg`;
+  const loaded = await Promise.all(ANGLES.map((_, i) => tryImage(`images/${file(i + 1)}`)));
+  const own = loaded.filter(Boolean).length;
+  const modelPhoto = own ? null : await tryImage(`images/vehicle-${model.id}.jpg`);
+  if (!own) [...$('carSpecs').children].find(r => r.firstChild.textContent === 'Photos taken')?.remove();
 
-  // mosaic: 5 tiles; the car's photos first, the rest are crops of the main photo
-  const tiles = Array.from({ length: 5 }, (_, i) => found[i]
-    ? { src: found[i], real: i < own }
-    : { src: found[0], crop: CROPS[i] });
-  if (own < 2) tiles.forEach((t, i) => { t.crop = t.crop || CROPS[i]; t.real = false; });   // one photo only: all crops
-  $('carMosaic').innerHTML = tiles.map((t, i) => t.real
-    ? `<button type="button" class="car-tile media" data-src="${t.src}" aria-label="Photo ${i + 1}: show larger"><img src="${t.src}" alt="" decoding="async" /></button>`
-    : `<div class="car-tile media crop-${t.crop}" aria-hidden="true"><img src="${t.src}" alt="" decoding="async" /></div>`).join('');
-  $('carMosaic').classList.toggle('is-crops', own < 2);
-  showMain(found[0], name);
+  const photos = [];                                 // the real photos, for the viewer
+  bento.innerHTML = ANGLES.map((angle, i) => {
+    const src = loaded[i];
+    if (src) {
+      photos.push({ src, caption: angle });
+      return `<button type="button" class="car-card media" data-photo="${photos.length - 1}" aria-label="${angle}: view larger">
+        <img src="${src}" alt="${name}, ${angle.toLowerCase()}" loading="lazy" decoding="async" />
+        <span class="car-card-label">${angle}</span><span class="car-card-plus" aria-hidden="true">+</span>
+      </button>`;
+    }
+    if (i === 0 && modelPhoto) {
+      return `<div class="car-card media is-sample">
+        <img src="${modelPhoto}" alt="Sample photo of the ${model.name}" decoding="async" />
+        <span class="car-card-label">Sample photo of the ${model.name}</span>
+      </div>`;
+    }
+    return `<div class="car-card media is-empty">
+      <span class="ph-label">${angle}<br />${file(i + 1)}</span>
+      <span class="car-card-label">${angle}</span>
+    </div>`;
+  }).join('');
+
+  // full-screen viewer for the real photos
+  const viewer = $('carViewer');
+  let active = 0;
+  const show = i => {
+    active = (i + photos.length) % photos.length;
+    $('viewerImg').src = photos[active].src;
+    $('viewerImg').alt = `${name}, ${photos[active].caption.toLowerCase()}`;
+    $('viewerCap').textContent = `${photos[active].caption} · ${active + 1} / ${photos.length}`;
+  };
+  bento.addEventListener('click', e => {
+    const b = e.target.closest('button[data-photo]');
+    if (!b) return;
+    show(Number(b.dataset.photo));
+    viewer.querySelectorAll('.car-photo-arrow').forEach(a => { a.hidden = photos.length < 2; });
+    viewer.showModal();
+  });
+  viewer.addEventListener('click', e => {
+    const step = e.target.closest('[data-step]');
+    if (step) show(active + Number(step.dataset.step));
+    else if (e.target === viewer || e.target.id === 'viewerClose') viewer.close();
+  });
+  viewer.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') show(active + 1);
+    if (e.key === 'ArrowLeft') show(active - 1);
+  });
 }
 
-$('carMosaic').addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (b) showMain(b.dataset.src, `${car.year} ${model.name}`);
-});
-
+// Similar cars: the other cars of this model, then cars of the same type (up to 4)
+function renderSimilar() {
+  const card = (m, u, i) => `
+    <article class="vcard">
+      <a class="media" href="car.html?model=${m.id}&amp;car=${i + 1}" aria-label="${u.year} ${m.name}">
+        <span class="ph-label">vehicle-${m.id}.jpg<br />1600 × 1000</span>
+        <img src="images/vehicle-${m.id}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" />
+      </a>
+      <div class="vcard-body">
+        <div>
+          <h3>${u.year} ${m.name}</h3>
+          <p class="vcard-meta"><span>${u.colour} · ${u.area}</span><span class="vcard-price"><strong>${cedi(u.price)}</strong>/day</span></p>
+        </div>
+        <a class="btn btn-accent" href="car.html?model=${m.id}&amp;car=${i + 1}">View car</a>
+      </div>
+    </article>`;
+  const picks = units.map((u, i) => [model, u, i]).filter(([, , i]) => i !== carNo - 1);
+  VEHICLES.filter(m => m.id !== model.id && m.type === model.type)
+    .forEach(m => (UNITS[m.id] || []).slice(0, 1).forEach((u, i) => picks.push([m, u, i])));
+  const shown = picks.slice(0, 4);
+  if (!shown.length) return;
+  $('similarGrid').innerHTML = shown.map(([m, u, i]) => card(m, u, i)).join('');
+  $('carSimilar').hidden = false;
+}
 
 function renderCar() {
   const name = `${car.year} ${model.name}`;
+  const rate = cedi(car.price);
+  const bookHref = `book.html?model=${model.id}&car=${carNo}`;
   document.title = `${name} — Nanti`;
-  $('carTitle').textContent = name;
-  $('carRate').textContent = cedi(car.price);
 
   const rows = list => list.filter(([, v]) => v !== undefined && v !== '')
     .map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('');
+  const list = items => items.map(x => `<li>${x}</li>`).join('');
 
-  // Details: what it's good for, then the car itself
-  $('carGood').textContent = model.best;
+  // sticky bar and the name with its quiet line of facts ("SUV /Type")
+  $('carSubName').textContent = name;
+  $('carSubRate').textContent = rate;
+  $('carTitle').textContent = name;
+  $('carFacts').innerHTML = [[model.typeLabel, 'Type'], [model.seats, 'Seats'], [car.year, 'Year'], [rate, 'Per day']]
+    .map(([v, k]) => `<div><dd>${v}</dd><dt>/${k}</dt></div>`).join('');
+
+  // specifications of this exact car (the plate also goes in the booking message)
   $('carSpecs').innerHTML = rows([
     ['Seats', model.seats],
     ['Bags', model.bags],
-    ['Year', car.year],
-    ['Colour', car.colour],
     ['Transmission', car.transmission || model.transmission],
+    ['Colour', car.colour],
+    ['Year', car.year],
+    ['Plate number', car.plate],
     ['Pickup area', car.area],
+    ['Photos taken', car.photosTaken],
   ]);
 
-  $('carBook').href = `book.html?model=${model.id}&car=${carNo}`;
+  // rental terms: included, rules, hours and deposit, cancellation (text set in vehicle-data.js)
+  $('carIncluded').innerHTML = list(CAR_PAGE.included);
+  $('carRules').innerHTML = list(CAR_PAGE.rules);
+  $('carTerms').innerHTML = rows(CAR_PAGE.terms);
+  $('carCancel').textContent = CAR_PAGE.cancellation;
+
+  $('carBook').href = bookHref;
+
+  renderSimilar();
   loadPhotos(name);
 }
 

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=164" />
+  <link rel="stylesheet" href="styles.css?v=323" />
   <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="brand/favicon-192.png" />
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
@@ -37,31 +37,71 @@
 
 <!-- ============ ONE CAR ============
      car.html?model=<model>&car=<n>  (n = 1, 2, 3 … the car's place in its model's list in vehicle-data.js)
-     Filled in by car.js. Photos: images/vehicle-<model>-<n>.jpg, then -<n>-2.jpg … -<n>-5.jpg -->
-<main class="car-show" id="car">
-  <!-- left: the car, its name and rate -->
-  <section class="car-stage" aria-labelledby="carTitle">
-    <div class="car-main media" id="carMain"></div>
-    <div class="car-name">
-      <h1 id="carTitle">Vehicle</h1>
-      <p class="car-rate" id="carRate"></p>
-      <p class="car-rate-note">per day, with a trained driver</p>
+     Filled in by car.js. Photos (front, side, back, dashboard, seats, boot):
+     images/vehicle-<model>-<n>.jpg, then -<n>-2.jpg … -<n>-6.jpg -->
+<main class="car-page" id="car">
+  <!-- sticky bar under the menu: name, sections, rate and Book -->
+  <div class="car-sub" id="carSub">
+    <p class="car-sub-name" id="carSubName"></p>
+    <nav class="car-sub-links" aria-label="On this page">
+      <a href="#overview">Overview</a>
+      <a href="#photos">Photos</a>
+      <a href="#details">Specifications</a>
+      <a href="#terms">Terms</a>
+    </nav>
+    <div class="car-sub-book">
+      <p><strong id="carSubRate"></strong><span>/day</span></p>
+      <a class="btn btn-accent" id="carBook" href="vehicles.html">Book this car</a>
+    </div>
+  </div>
+
+  <!-- the name, big, with a quiet line of facts -->
+  <section class="car-intro" id="overview" aria-labelledby="carTitle">
+    <h1 id="carTitle">Vehicle</h1>
+    <dl class="car-facts" id="carFacts"></dl>
+  </section>
+
+  <!-- photo cards: every angle of this car (front, side, back, dashboard, seats, boot) -->
+  <section class="car-photos" id="photos" aria-label="Photos of this car">
+    <div class="car-bento" id="carBento"></div>
+  </section>
+
+  <!-- specifications of this exact car -->
+  <section class="car-exact" id="details" aria-labelledby="specTitle">
+    <div class="car-split">
+      <h2 id="specTitle">Specifications</h2>
+      <dl class="car-specs" id="carSpecs"></dl>
     </div>
   </section>
 
-  <!-- right: a close-up, then the details -->
-  <div class="car-side" id="carSide">
-    <div class="car-mosaic" id="carMosaic" role="group" aria-label="Photos of this car"></div>
-    <div class="car-panel">
-      <div class="car-panes">
-        <div class="car-pane" id="pane-overview">
-          <p class="car-good" id="carGood"></p>
-          <dl class="car-specs" id="carSpecs"></dl>
-        </div>
-        <a class="btn btn-dark btn-lg car-book" id="carBook" href="vehicles.html">Book this car</a>
+
+  <!-- rental terms: an accordion -->
+  <section class="car-faq" id="terms" aria-labelledby="termsTitle">
+    <div class="car-split">
+      <h2 id="termsTitle">Rental terms</h2>
+      <div class="car-acc" id="carMore">
+        <details open><summary>What's included</summary><ul class="car-list" id="carIncluded"></ul></details>
+        <details><summary>Please note</summary><ul class="car-list" id="carRules"></ul></details>
+        <details><summary>Hours and deposit</summary><dl class="car-terms" id="carTerms"></dl></details>
+        <details><summary>Cancellation</summary><p class="car-cancel" id="carCancel"></p></details>
       </div>
     </div>
-  </div>
+  </section>
+
+  <!-- other cars to compare -->
+  <section class="car-similar listing" id="carSimilar" aria-labelledby="similarTitle" hidden>
+    <h2 id="similarTitle">Similar cars</h2>
+    <div class="vehicle-grid" id="similarGrid"></div>
+  </section>
+
+  <!-- full-screen photo viewer (opens from a photo card) -->
+  <dialog class="car-viewer" id="carViewer" aria-label="Photo viewer">
+    <img id="viewerImg" alt="" />
+    <p class="car-viewer-cap" id="viewerCap"></p>
+    <button class="car-photo-arrow car-viewer-prev" type="button" data-step="-1" aria-label="Previous photo">‹</button>
+    <button class="car-photo-arrow car-viewer-next" type="button" data-step="1" aria-label="Next photo">›</button>
+    <button class="car-viewer-close" type="button" id="viewerClose" aria-label="Close">×</button>
+  </dialog>
 </main>
 
 <!-- ============ FOOTER ============ -->
@@ -118,9 +158,10 @@
   </div>
 </footer>
 
-<script src="config.js?v=164"></script>
-<script src="vehicle-data.js?v=164"></script>
-<script src="car.js?v=164"></script>
-<script src="script.js?v=164"></script>
+<script src="config.js?v=323"></script>
+<script src="vehicle-data.js?v=323"></script>
+<script src="car.js?v=323"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="script.js?v=323"></script>
 </body>
 </html>

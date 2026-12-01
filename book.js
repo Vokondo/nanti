@@ -145,7 +145,7 @@ function renderCar() {
   $('bookTitle').textContent = `Book the ${name}`;
   $('bookMeta').textContent = `${car.colour} · ${car.area} · ${model.typeLabel} · ${model.seats} seats, with a trained driver`;
   $('sumName').textContent = name;
-  $('sumMeta').textContent = `${car.colour} · ${car.area} · ${model.seats} seats`;
+  $('sumMeta').textContent = [car.colour, car.plate, `${model.seats} seats`].filter(Boolean).join(' · ');
   $('sumChange').href = `vehicle.html?id=${model.id}`;
   $('sumRate').textContent = `${cedi(car.price)}/day`;
   // the car's own photo, else the model photo
@@ -173,6 +173,7 @@ form.addEventListener('submit', e => {
   const rt = roundTrip();
   const rows = [
     ['Car', `${name} (${car.colour}, ${car.area})`],
+    ...(car.plate ? [['Plate', car.plate]] : []),
     ['Trip type', f.tripType.value],
     ['Journey', rt ? 'Round trip' : 'One way'],
     ['Date', `${tripDates()}, pickup at ${f.time.value}`],
@@ -194,6 +195,7 @@ form.addEventListener('submit', e => {
   ];
   lastMessage = [
     `Hello Nanti, I'd like to book the ${name} (${car.colour}, ${car.area}; ${model.typeLabel}, ${model.seats} seats).`,
+    ...(car.plate ? [`Plate: ${car.plate}`] : []),
     ``,
     `Trip type: ${f.tripType.value}`,
     `Journey: ${rt ? 'Round trip' : 'One way'}`,

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=164" />
+  <link rel="stylesheet" href="styles.css?v=323" />
   <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="brand/favicon-192.png" />
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
@@ -16,7 +16,7 @@
 <body>
 
 <!-- ============ NAV ============ -->
-<header class="nav nav-light" id="top">
+<header class="nav nav-light nav-solid nav-white" id="top">
   <a class="logo" href="index.html" aria-label="Nanti home">
     <img class="logo-dark" src="brand/logo-indigo.png" alt="nanti" width="730" height="198" />
     <img class="logo-light" src="brand/logo-white.png" alt="" width="730" height="198" />
@@ -37,13 +37,12 @@
 
 <!-- ============ VEHICLE LISTING ============ -->
 <main>
+<section class="partner-head pt-head head-split head-lavender">
+  <h1>All vehicles</h1>
+  <p class="partner-sub">Cars, SUVs, minibuses and buses for hire in Accra, each with a trained driver and live trip tracking. Choose one, tell us about your trip, and we confirm on WhatsApp.</p>
+</section>
+
 <section class="vehicles listing" id="vehicles">
-  <div class="vehicles-head">
-    <div class="head-split">
-      <h1>All vehicles</h1>
-      <p class="vehicles-sub">Cars, SUVs, minibuses and buses for hire in Accra, each with a trained driver and live trip tracking. Choose one, tell us about your trip, and we confirm on WhatsApp.</p>
-    </div>
-  </div>
 
   <div class="toolbar">
     <div class="filters" id="vehicleFilters" aria-label="Filter vehicles">
@@ -138,9 +137,10 @@
   </div>
 </footer>
 
-<script src="config.js?v=164"></script>
-<script src="vehicle-data.js?v=164"></script>
-<script src="vehicles.js?v=164"></script>
-<script src="script.js?v=164"></script>
+<script src="config.js?v=323"></script>
+<script src="vehicle-data.js?v=323"></script>
+<script src="vehicles.js?v=323"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="script.js?v=323"></script>
 </body>
 </html>
