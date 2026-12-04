@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=327" />
+  <link rel="stylesheet" href="styles.css?v=345" />
   <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="brand/favicon-192.png" />
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
@@ -44,24 +44,24 @@
   <div class="car-sub" id="carSub">
     <p class="car-sub-name" id="carSubName"></p>
     <nav class="car-sub-links" aria-label="On this page">
-      <a href="#overview">Overview</a>
       <a href="#photos">Photos</a>
       <a href="#details">Specifications</a>
       <a href="#terms">Terms</a>
     </nav>
     <div class="car-sub-book">
       <p><strong id="carSubRate"></strong><span>/day</span></p>
-      <a class="btn btn-accent" id="carBook" href="vehicles.html">Book this car</a>
+      <a class="btn btn-light" id="carBook" href="vehicles.html">Book this car</a>
     </div>
   </div>
 
-  <!-- the name, big, with a quiet line of facts -->
-  <section class="car-intro" id="overview" aria-labelledby="carTitle">
+  <!-- shown only when the car isn't found (the name is in the sticky bar) -->
+  <section class="car-intro" id="overview" aria-labelledby="carTitle" hidden>
     <h1 id="carTitle">Vehicle</h1>
     <dl class="car-facts" id="carFacts"></dl>
   </section>
 
   <!-- photo cards: every angle of this car (front, side, back, dashboard, seats, boot) -->
+  <h1 class="sr-only" id="carName"></h1>
   <section class="car-photos" id="photos" aria-label="Photos of this car">
     <div class="car-bento" id="carBento"></div>
   </section>
@@ -158,10 +158,10 @@
   </div>
 </footer>
 
-<script src="config.js?v=327"></script>
-<script src="vehicle-data.js?v=327"></script>
-<script src="car.js?v=327"></script>
+<script src="config.js?v=345"></script>
+<script src="vehicle-data.js?v=345"></script>
+<script src="car.js?v=345"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="script.js?v=327"></script>
+<script src="script.js?v=345"></script>
 </body>
 </html>

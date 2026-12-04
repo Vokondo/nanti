@@ -19,6 +19,7 @@ const $ = id => document.getElementById(id);
 
 function showNotFound() {
   document.title = 'Vehicle not found — Nanti';
+  $('overview').hidden = false;
   $('carTitle').textContent = 'Vehicle not found';
   $('carFacts').outerHTML = '<p class="car-missing"><a class="text-link" href="vehicles.html">See all vehicles</a></p>';
   document.querySelectorAll('.car-sub, .car-photos, .car-exact, .car-faq, .car-similar').forEach(el => el.remove());
@@ -43,19 +44,26 @@ async function loadPhotos(name) {
   const file = n => `vehicle-${model.id}-${carNo}${n === 1 ? '' : `-${n}`}.jpg`;
   const loaded = await Promise.all(ANGLES.map((_, i) => tryImage(`images/${file(i + 1)}`)));
   const own = loaded.filter(Boolean).length;
-  const modelPhoto = own ? null : await tryImage(`images/vehicle-${model.id}.jpg`);
+  const sampleAngles = ['Side', 'Front', 'Back', 'Interior'];
+  const samples = !own && model.id === 'corolla' && carNo === 1
+    ? await Promise.all(['side', 'front', 'rear', 'interior'].map(angle =>
+      tryImage(`images/corolla-2019-sample-${angle}.jpg`)))
+    : [];
+  const showSamples = samples.some(Boolean);
+  const modelPhoto = own || showSamples ? null : await tryImage(`images/vehicle-${model.id}.jpg`);
   if (!own) [...$('carSpecs').children].find(r => r.firstChild.textContent === 'Photos taken')?.remove();
 
-  const photos = [];                                 // the real photos, for the viewer
-  bento.innerHTML = ANGLES.map((angle, i) => {
-    const src = loaded[i];
+  const photos = [];
+  bento.innerHTML = (showSamples ? sampleAngles : ANGLES).map((angle, i) => {
+    const src = showSamples ? samples[i] : loaded[i];
     if (src) {
-      photos.push({ src, caption: angle });
+      photos.push({ src, caption: showSamples ? `${angle} · AI-generated illustration` : angle });
       return `<button type="button" class="car-card media" data-photo="${photos.length - 1}" aria-label="${angle}: view larger">
         <img src="${src}" alt="${name}, ${angle.toLowerCase()}" loading="lazy" decoding="async" />
         <span class="car-card-label">${angle}</span><span class="car-card-plus" aria-hidden="true">+</span>
       </button>`;
     }
+    if (showSamples) return '';
     if (i === 0 && modelPhoto) {
       return `<div class="car-card media is-sample">
         <img src="${modelPhoto}" alt="Sample photo of the ${model.name}" decoding="async" />
@@ -68,7 +76,7 @@ async function loadPhotos(name) {
     </div>`;
   }).join('');
 
-  // full-screen viewer for the real photos
+  // Full-screen gallery viewer.
   const viewer = $('carViewer');
   let active = 0;
   const show = i => {
@@ -77,12 +85,58 @@ async function loadPhotos(name) {
     $('viewerImg').alt = `${name}, ${photos[active].caption.toLowerCase()}`;
     $('viewerCap').textContent = `${photos[active].caption} · ${active + 1} / ${photos.length}`;
   };
+  const openViewer = i => {
+    show(i);
+    viewer.querySelectorAll('.car-photo-arrow').forEach(a => { a.hidden = photos.length < 2; });
+    viewer.showModal();
+  };
+
+  // Desktop: one large photo with arrows above the row of thumbnails.
+  // A thumbnail swaps the large photo; the large photo opens the viewer.
+  // (Phones keep the stacked photos; the stage is hidden there by CSS.)
+  let stage = null, current = 0;
+  if (photos.length) {
+    bento.insertAdjacentHTML('beforebegin', `<div class="car-stage" id="carStage">
+      <button type="button" class="car-stage-view media" aria-label="View larger"><img id="stageImg" alt="" decoding="async" /></button>
+      <span class="car-stage-count" id="stageCount" aria-live="polite"></span>
+      <button class="car-photo-arrow car-stage-prev" type="button" data-step="-1" aria-label="Previous photo">‹</button>
+      <button class="car-photo-arrow car-stage-next" type="button" data-step="1" aria-label="Next photo">›</button>
+    </div>`);
+    stage = $('carStage');
+    bento.parentNode.classList.add('has-stage');
+    bento.style.setProperty('--n', bento.children.length);
+    stage.querySelectorAll('.car-photo-arrow').forEach(a => { a.hidden = photos.length < 2; });
+    const setStage = i => {
+      current = (i + photos.length) % photos.length;
+      const img = $('stageImg');
+      img.src = photos[current].src;
+      img.alt = `${name}, ${photos[current].caption.toLowerCase()}`;
+      $('stageCount').textContent = `${photos[current].caption} · ${current + 1} / ${photos.length}`;
+      bento.querySelectorAll('button[data-photo]').forEach(b => {
+        const on = Number(b.dataset.photo) === current;
+        b.classList.toggle('is-active', on);
+        b.setAttribute('aria-current', on ? 'true' : 'false');
+      });
+    };
+    setStage(0);
+    stage.addEventListener('click', e => {
+      const step = e.target.closest('[data-step]');
+      if (step) setStage(current + Number(step.dataset.step));
+      else if (e.target.closest('.car-stage-view')) openViewer(current);
+    });
+    stage.addEventListener('keydown', e => {
+      if (e.key === 'ArrowRight') { e.preventDefault(); setStage(current + 1); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); setStage(current - 1); }
+    });
+    stage.setStage = setStage;
+  }
+  const stageShown = () => stage && getComputedStyle(stage).display !== 'none';
+
   bento.addEventListener('click', e => {
     const b = e.target.closest('button[data-photo]');
     if (!b) return;
-    show(Number(b.dataset.photo));
-    viewer.querySelectorAll('.car-photo-arrow').forEach(a => { a.hidden = photos.length < 2; });
-    viewer.showModal();
+    if (stageShown()) stage.setStage(Number(b.dataset.photo));
+    else openViewer(Number(b.dataset.photo));
   });
   viewer.addEventListener('click', e => {
     const step = e.target.closest('[data-step]');
@@ -133,9 +187,7 @@ function renderCar() {
   // sticky bar and the name with its quiet line of facts ("SUV /Type")
   $('carSubName').textContent = name;
   $('carSubRate').textContent = rate;
-  $('carTitle').textContent = name;
-  $('carFacts').innerHTML = [[model.typeLabel, 'Type'], [model.seats, 'Seats'], [car.year, 'Year'], [rate, 'Per day']]
-    .map(([v, k]) => `<div><dd>${v}</dd><dt>/${k}</dt></div>`).join('');
+  $('carName').textContent = name;   // for screen readers; the name shows in the sticky bar
 
   // specifications of this exact car (the plate also goes in the booking message)
   $('carSpecs').innerHTML = rows([
