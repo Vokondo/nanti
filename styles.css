@@ -1050,3 +1050,12 @@ html.lenis, .lenis.lenis-smooth { scroll-behavior: auto !important; }   /* Lenis
   .vehicles .vcard-body { padding: 10px 0 0; gap: 10px; flex-direction: column; align-items: stretch; }
   .vehicles .vcard .btn-accent { height: 36px; width: 100%; }
 }
+@media (max-width: 640px) {
+  /* partner page: shorter photos and choice cards, tighter gaps */
+  .path-split { height: clamp(240px, 56vw, 290px); }
+  .pt-media-row .pt-img-small, .pt-detail-imgs .pt-img-tall { aspect-ratio: 16 / 10; }
+  .pt-lead { font-size: 17px; }
+  .pt-block { gap: 20px; }
+  .pt-split-row { padding: 24px 0 4px; }
+  .pt-detail-copy { gap: 16px; }
+}
