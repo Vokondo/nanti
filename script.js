@@ -91,6 +91,25 @@ if (track) {
   window.addEventListener('load', startOnSecond, { once: true }); // re-align once fonts/images have settled
 }
 
+// ---------- home page: vehicle cards beside "Book a ride" ----------
+const rideGrid = document.getElementById('rideGrid');
+if (rideGrid && typeof VEHICLES !== 'undefined') {
+  // one of each kind (car, SUV, minibus, bus), keeping the section short
+  const oneEach = VEHICLES.filter((v, i, all) => all.findIndex(o => o.type === v.type) === i);
+  rideGrid.innerHTML = oneEach.slice(0, 4).map((v, i) => `
+    <a class="ride-card" href="vehicle.html?id=${v.id}">
+      <div class="ride-card-text">
+        <span class="ride-num">${String(i + 1).padStart(2, '0')}</span>
+        <h4>${v.name}</h4>
+        <p>${v.typeLabel} · ${v.seats} seats<br />From ${cedi(v.price)}/day</p>
+      </div>
+      <div class="ride-card-art media">
+        <span class="ph-label">vehicle-${v.id}.jpg</span>
+        <img src="images/vehicle-${v.id}.jpg" alt="${v.name}" loading="lazy" decoding="async" onerror="this.remove()" />
+      </div>
+    </a>`).join('');
+}
+
 // ---------- signup form (no backend yet) ----------
 document.getElementById('signupForm')?.addEventListener('submit', e => {
   e.preventDefault();
@@ -137,6 +156,7 @@ if (lenis) {
 // ---------- sections ease in as they scroll into view ----------
 const REVEAL = [
   '.statement p', '.vehicles-head', '.section-head', '.vcard', '.card', '.fleet-card',
+  '.ride-intro', '.ride-photo', '.ride-side-head', '.ride-card',
   '.partner-head h1', '.partner-sub', '.path-split > *', '.pt-title', '.pt-media-row > *',
   '.pt-split-row > *', '.pt-detail-copy', '.pt-detail-imgs', '.pt-band h2',
   '.svc-photo', '.svc-body > h2', '.svc-item',

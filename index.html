@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=345" />
+  <link rel="stylesheet" href="styles.css?v=358" />
   <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="brand/favicon-192.png" />
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
@@ -61,19 +61,24 @@
   <p>Nanti runs dependable transport for organizations, events and businesses, using vetted vehicles from local owners, trained crews, and live tracking that customers can see for themselves.</p>
 </section>
 
-<!-- ============ BOOK A RIDE: one large photo card, like the fleet card ============ -->
-<section class="fleet" id="vehicles">
-  <article class="fleet-card">
-    <div class="fleet-art media">
-      <span class="ph-label">contact-cta.jpg<br />1672 × 941</span>
-      <img src="images/contact-cta.jpg" alt="A driver holding the car door open for a passenger" loading="lazy" decoding="async" onerror="this.remove()" />
-    </div>
-    <div class="fleet-body">
+<!-- ============ BOOK A RIDE: intro and photo on the left, vehicles on the right ============
+     The vehicle cards (one car, SUV, minibus and bus) are filled in by script.js from vehicle-data.js. -->
+<section class="ride" id="vehicles">
+  <div class="ride-main">
+    <div class="ride-intro">
       <h2>Book a ride</h2>
-      <p>Every vehicle comes with a trained driver and live trip tracking. Choose one, tell us about your trip, and we confirm on WhatsApp.</p>
-      <a class="btn btn-light" href="vehicles.html">View vehicles</a>
+      <p class="ride-sub">Cars, SUVs, minibuses and buses are ready to go, each with a trained driver and live trip tracking. Pick one and book in minutes; we confirm on WhatsApp.</p>
+      <a class="btn btn-light" href="vehicles.html">View all vehicles</a>
     </div>
-  </article>
+    <div class="ride-photo media">
+      <span class="ph-label">book-a-ride-interior.jpg<br />1817 × 866</span>
+      <img src="images/book-a-ride-interior.jpg" alt="Two passengers wearing seat belts laugh together in the back seat of a car" loading="lazy" decoding="async" onerror="this.remove()" />
+    </div>
+  </div>
+  <div class="ride-side">
+    <div class="ride-side-head"><h3>Our vehicles</h3></div>
+    <div class="ride-grid" id="rideGrid"></div>
+  </div>
 </section>
 
 <!-- ============ SERVICES CAROUSEL ============ -->
@@ -255,9 +260,9 @@
   </div>
 </footer>
 
-<script src="config.js?v=345"></script>
-<script src="vehicle-data.js?v=345"></script>
+<script src="config.js?v=358"></script>
+<script src="vehicle-data.js?v=358"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="script.js?v=345"></script>
+<script src="script.js?v=358"></script>
 </body>
 </html>

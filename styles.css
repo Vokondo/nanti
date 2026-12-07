@@ -975,3 +975,51 @@ html.lenis, .lenis.lenis-smooth { scroll-behavior: auto !important; }   /* Lenis
 @media (prefers-reduced-motion: reduce) {
   .motion .reveal, .motion .media img { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
+
+/* ---------- home: Book a ride — intro and photo on the left, vehicle cards on the right ----------
+   One grid for the whole section, so the two sides line up: the intro sits beside the header
+   and the first row of cards, the photo beside the second row; both sides end together. */
+.ride { display: grid; grid-template-columns: minmax(0, 1.6fr) minmax(0, .5fr) minmax(0, .5fr); gap: 1px;
+  grid-template-areas: "intro head head" "intro c1 c2" "intro c3 c4"; background: var(--line-strong); }   /* edge to edge */
+.ride-main, .ride-side, .ride-grid { display: contents; }
+/* the photo fills the left side; the text sits on it, at the bottom, like the fleet card */
+.ride-intro { grid-area: intro; position: relative; z-index: 2; padding: clamp(40px, 5vw, 72px) var(--gutter); display: grid; gap: 16px; align-content: end; justify-items: start; color: var(--cream);
+  background: linear-gradient(to top, rgba(13,12,11,.85) 0%, rgba(13,12,11,.5) 45%, rgba(13,12,11,.1) 80%, rgba(13,12,11,0) 100%); }
+.ride-eyebrow { font-size: var(--fs-xs); letter-spacing: .12em; text-transform: uppercase; color: var(--night-soft); }
+.ride-intro h2 { font-size: var(--h1); line-height: .95; letter-spacing: var(--track-tight); }
+.ride-sub { max-width: 52ch; font-size: var(--fs-lead); color: var(--night-text); }
+.ride-intro .btn { margin-top: 12px; }
+.ride-photo { grid-area: intro; z-index: 1; min-height: 0; background: var(--night-3); }
+.ride-photo img { object-position: 54% center; }
+.ride-side-head { grid-area: head; padding: 20px var(--gutter); background: var(--night); color: var(--cream); }
+.ride-side-head h3 { font-size: var(--fs-h3); letter-spacing: var(--track-snug); font-weight: 500; }
+.ride-card:nth-child(1) { grid-area: c1; }
+.ride-card:nth-child(2) { grid-area: c2; }
+.ride-card:nth-child(3) { grid-area: c3; }
+.ride-card:nth-child(4) { grid-area: c4; }
+.ride-card { display: flex; flex-direction: column; background: var(--lilac); color: var(--ink); box-shadow: inset 0 0 0 1px transparent; transition: box-shadow .2s; }
+.ride-card:hover { box-shadow: inset 0 0 0 1.5px var(--lilac-ink); }
+.ride-card-text { flex: 1; padding: 18px var(--gutter) 20px; display: grid; align-content: start; gap: 6px; }
+.ride-num { font-size: var(--fs-xs); letter-spacing: .08em; color: var(--lilac-ink); font-variant-numeric: tabular-nums; }
+.ride-card h4 { margin: 0; font-size: var(--fs-lead); font-weight: 500; letter-spacing: var(--track-snug); line-height: 1.2; }
+.ride-card p { font-size: var(--fs-sm); color: var(--body-2); line-height: 1.5; font-variant-numeric: tabular-nums; }
+.ride-card-art { aspect-ratio: 16 / 9; background: var(--lilac); }
+.ride-card-art .ph-label { font-size: var(--fs-xs); }
+/* tablet: intro, photo, then the four cards in one row */
+@media (max-width: 1100px) {
+  .ride { grid-template-columns: repeat(4, minmax(0, 1fr));
+    grid-template-areas: "intro intro intro intro" "head head head head" "c1 c2 c3 c4"; }
+  .ride-intro { min-height: 480px; }
+  .ride-side-head { margin-top: -1px; }
+}
+/* phone: two cards a row */
+@media (max-width: 699px) {
+  .ride { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px;
+    grid-template-areas: "intro intro" "head head" "c1 c2" "c3 c4"; }
+  .ride-intro { min-height: 360px; gap: 12px; padding: 28px var(--gutter);
+    background: linear-gradient(to top, rgba(13,12,11,.92) 0%, rgba(13,12,11,.75) 50%, rgba(13,12,11,.35) 85%, rgba(13,12,11,.15) 100%); }
+  .ride-intro h2 { font-size: var(--h2); line-height: 1; }
+  .ride-sub { font-size: 15px; }
+  .ride-card-text { padding: 16px var(--gutter); }
+  .ride-card p { font-size: var(--fs-xs); }
+}
