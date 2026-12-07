@@ -1023,3 +1023,30 @@ html.lenis, .lenis.lenis-smooth { scroll-behavior: auto !important; }   /* Lenis
   .ride-card-text { padding: 16px var(--gutter); }
   .ride-card p { font-size: var(--fs-xs); }
 }
+
+/* ============ PHONES: one step smaller across the site ============ */
+@media (max-width: 640px) {
+  :root {
+    --fs-lead: 16px;
+    --fs-h3: 18px;
+    --fs-lead-lg: 19px;
+    --h2: 26px;
+    --fs-statement: 21px;
+    --h1: 34px;
+    --fs-display: 38px;
+    --section-y: 56px;
+    --page-top: 96px;
+    --page-bottom: 32px;
+  }
+  .btn-lg { height: 44px; padding: 0 20px; font-size: var(--fs-sm); }
+  .fleet-card { min-height: 380px; }
+  .pt-band { padding: 72px 0; }
+  .svc-body { padding: 32px var(--gutter) var(--section-y); }
+  .svc-photo, .svc-flip .svc-photo { aspect-ratio: 16 / 10; }
+}
+@media (max-width: 640px) {
+  /* vehicle lists: two cards a row instead of one huge card */
+  .vehicles .vehicle-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px 10px; }
+  .vehicles .vcard-body { padding: 10px 0 0; gap: 10px; flex-direction: column; align-items: stretch; }
+  .vehicles .vcard .btn-accent { height: 36px; width: 100%; }
+}
