@@ -1086,3 +1086,5 @@ html.lenis, .lenis.lenis-smooth { scroll-behavior: auto !important; }   /* Lenis
 @media (min-width: 901px) { .has-stage .car-bento:has(> .car-card:only-child) { display: none; } }
 /* car page: placeholder cards waiting for their photo are not clickable */
 .has-stage .car-card.is-empty { cursor: default; }
+/* phones: smaller logo */
+@media (max-width: 640px) { .logo img { height: 22px; } }
