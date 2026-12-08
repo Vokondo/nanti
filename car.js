@@ -1,11 +1,11 @@
 // =====================================================================
 //  One car: car.html?model=<model>&car=<n>
 //  Photo-led: sticky bar (name, sections, Book), the name, photo cards for
-//  every angle (front, side, back, dashboard, seats, boot), this exact car,
+//  four angles (side, front, back, interior), this exact car,
 //  then the terms and similar cars.
-//  Photos: images/vehicle-<model>-<n>.jpg (front), then -2 side, -3 back,
-//  -4 dashboard, -5 seats, -6 boot. Only photos that exist are shown; with none,
-//  the model photo is used and labelled as a sample.
+//  Photos: four per car, images/vehicle-<model>-<n>-side.jpg, -front, -back,
+//  -interior. A missing photo shows its file name; a missing side photo is
+//  replaced by the model photo, labelled as a sample.
 //  Arrows, a count and thumbnails appear only when there are several photos.
 // =====================================================================
 
@@ -33,45 +33,40 @@ const tryImage = src => new Promise(res => {
   img.src = src;
 });
 
-// Each car's photos, in this order (file -1 is the front, -2 the side, and so on).
-const ANGLES = ['Front', 'Side', 'Back', 'Dashboard', 'Seats', 'Boot'];
+// Each car has four photos, in this order: images/vehicle-<model>-<n>-side.jpg,
+// then -front, -back and -interior.
+const ANGLES = ['Side', 'Front', 'Back', 'Interior'];
 
-// Photo cards: six slots, one per angle. A slot with its photo is a button that
-// opens the full-screen viewer; an empty slot shows the file name to add.
-// With no photos of this car at all, the Front card shows the model photo, labelled.
+// Photo cards: always four, one per angle. A card with its photo is a button that
+// opens the full-screen viewer; a card still waiting for its photo shows the file name.
+// Missing side photo: the model photo stands in, labelled as a sample.
 async function loadPhotos(name) {
   const bento = $('carBento');
-  const file = n => `vehicle-${model.id}-${carNo}${n === 1 ? '' : `-${n}`}.jpg`;
-  const loaded = await Promise.all(ANGLES.map((_, i) => tryImage(`images/${file(i + 1)}`)));
+  const file = angle => `vehicle-${model.id}-${carNo}-${angle.toLowerCase()}.jpg`;
+  const loaded = await Promise.all(ANGLES.map(angle => tryImage(`images/${file(angle)}`)));
   const own = loaded.filter(Boolean).length;
-  const sampleAngles = ['Side', 'Front', 'Back', 'Interior'];
-  const samples = !own && model.id === 'corolla' && carNo === 1
+  // The first Corolla has AI-generated sample photos for now.
+  const samples = model.id === 'corolla' && carNo === 1
     ? await Promise.all(['side', 'front', 'rear', 'interior'].map(angle =>
       tryImage(`images/corolla-2019-sample-${angle}.jpg`)))
     : [];
-  const showSamples = samples.some(Boolean);
-  const modelPhoto = own || showSamples ? null : await tryImage(`images/vehicle-${model.id}.jpg`);
+  const modelPhoto = loaded[0] || samples[0] ? null : await tryImage(`images/vehicle-${model.id}.jpg`);
   if (!own) [...$('carSpecs').children].find(r => r.firstChild.textContent === 'Photos taken')?.remove();
 
   const photos = [];
-  bento.innerHTML = (showSamples ? sampleAngles : ANGLES).map((angle, i) => {
-    const src = showSamples ? samples[i] : loaded[i];
+  bento.innerHTML = ANGLES.map((angle, i) => {
+    let src = loaded[i], label = angle, caption = angle;
+    if (!src && samples[i]) { src = samples[i]; caption = `${angle} · AI-generated illustration`; }
+    if (!src && i === 0 && modelPhoto) { src = modelPhoto; label = caption = `Sample photo of the ${model.name}`; }
     if (src) {
-      photos.push({ src, caption: showSamples ? `${angle} · AI-generated illustration` : angle });
-      return `<button type="button" class="car-card media" data-photo="${photos.length - 1}" aria-label="${angle}: view larger">
-        <img src="${src}" alt="${name}, ${angle.toLowerCase()}" loading="lazy" decoding="async" />
-        <span class="car-card-label">${angle}</span><span class="car-card-plus" aria-hidden="true">+</span>
+      photos.push({ src, caption });
+      return `<button type="button" class="car-card media" data-photo="${photos.length - 1}" aria-label="${label}: view larger">
+        <img src="${src}" alt="${name}, ${label.toLowerCase()}" loading="lazy" decoding="async" />
+        <span class="car-card-label">${label}</span><span class="car-card-plus" aria-hidden="true">+</span>
       </button>`;
     }
-    if (showSamples) return '';
-    if (i === 0 && modelPhoto) {
-      return `<div class="car-card media is-sample">
-        <img src="${modelPhoto}" alt="Sample photo of the ${model.name}" decoding="async" />
-        <span class="car-card-label">Sample photo of the ${model.name}</span>
-      </div>`;
-    }
     return `<div class="car-card media is-empty">
-      <span class="ph-label">${angle}<br />${file(i + 1)}</span>
+      <span class="ph-label">${angle} photo<br />${file(angle)}</span>
       <span class="car-card-label">${angle}</span>
     </div>`;
   }).join('');
@@ -151,26 +146,25 @@ async function loadPhotos(name) {
 
 // Similar cars: the other cars of this model, then cars of the same type (up to 4)
 function renderSimilar() {
-  const card = (m, u, i) => `
-    <article class="vcard">
-      <a class="media" href="car.html?model=${m.id}&amp;car=${i + 1}" aria-label="${u.year} ${m.name}">
-        <span class="ph-label">vehicle-${m.id}.jpg<br />1600 × 1000</span>
-        <img src="images/vehicle-${m.id}.jpg" alt="" loading="lazy" decoding="async" onerror="this.remove()" />
-      </a>
-      <div class="vcard-body">
-        <div>
-          <h3>${u.year} ${m.name}</h3>
-          <p class="vcard-meta"><span>${u.colour} · ${u.area}</span><span class="vcard-price"><strong>${cedi(u.price)}</strong>/day</span></p>
-        </div>
-        <a class="btn btn-accent" href="car.html?model=${m.id}&amp;car=${i + 1}">View car</a>
+  const card = (m, u, i, n) => `
+    <a class="ride-card" href="car.html?model=${m.id}&amp;car=${i + 1}">
+      <div class="ride-card-text">
+        <span class="ride-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="16" height="16"><path d="M3 8h10M9 4l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
+        <span class="ride-num">${String(n + 1).padStart(2, '0')}</span>
+        <h3>${u.year} ${m.name}</h3>
+        <p>${u.colour} · ${u.area}<br />${cedi(u.price)}/day</p>
       </div>
-    </article>`;
+      <div class="ride-card-art media">
+        <span class="ph-label">vehicle-${m.id}.jpg</span>
+        <img src="images/vehicle-${m.id}.jpg" alt="${u.year} ${m.name}" loading="lazy" decoding="async" onerror="this.remove()" />
+      </div>
+    </a>`;
   const picks = units.map((u, i) => [model, u, i]).filter(([, , i]) => i !== carNo - 1);
   VEHICLES.filter(m => m.id !== model.id && m.type === model.type)
     .forEach(m => (UNITS[m.id] || []).slice(0, 1).forEach((u, i) => picks.push([m, u, i])));
   const shown = picks.slice(0, 4);
   if (!shown.length) return;
-  $('similarGrid').innerHTML = shown.map(([m, u, i]) => card(m, u, i)).join('');
+  $('similarGrid').innerHTML = shown.map(([m, u, i], n) => card(m, u, i, n)).join('');
   $('carSimilar').hidden = false;
 }
 

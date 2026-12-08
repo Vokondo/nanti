@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=361" />
+  <link rel="stylesheet" href="styles.css?v=371" />
   <link rel="icon" type="image/png" sizes="32x32" href="brand/favicon-32.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="brand/favicon-192.png" />
   <link rel="apple-touch-icon" href="brand/apple-touch-icon.png" />
@@ -37,8 +37,8 @@
 
 <!-- ============ ONE CAR ============
      car.html?model=<model>&car=<n>  (n = 1, 2, 3 … the car's place in its model's list in vehicle-data.js)
-     Filled in by car.js. Photos (front, side, back, dashboard, seats, boot):
-     images/vehicle-<model>-<n>.jpg, then -<n>-2.jpg … -<n>-6.jpg -->
+     Filled in by car.js. Photos (side, front, back, interior):
+     images/vehicle-<model>-<n>-side.jpg, -front.jpg, -back.jpg, -interior.jpg -->
 <main class="car-page" id="car">
   <!-- sticky bar under the menu: name, sections, rate and Book -->
   <div class="car-sub" id="carSub">
@@ -91,7 +91,7 @@
   <!-- other cars to compare -->
   <section class="car-similar listing" id="carSimilar" aria-labelledby="similarTitle" hidden>
     <h2 id="similarTitle">Similar cars</h2>
-    <div class="vehicle-grid" id="similarGrid"></div>
+    <div class="vehicle-grid ride-list" id="similarGrid"></div>
   </section>
 
   <!-- full-screen photo viewer (opens from a photo card) -->
@@ -158,10 +158,10 @@
   </div>
 </footer>
 
-<script src="config.js?v=361"></script>
-<script src="vehicle-data.js?v=361"></script>
-<script src="car.js?v=361"></script>
+<script src="config.js?v=371"></script>
+<script src="vehicle-data.js?v=371"></script>
+<script src="car.js?v=371"></script>
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
-<script src="script.js?v=361"></script>
+<script src="script.js?v=371"></script>
 </body>
 </html>
